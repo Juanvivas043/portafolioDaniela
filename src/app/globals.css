@@ -1,0 +1,313 @@
+@import 'tailwindcss';
+
+/* ===========================================================================
+   TOKENS DE DISENO
+   ---------------------------------------------------------------------------
+   La paleta del brief es la fuente de verdad. Los tonos `-deep`, `-soft`,
+   `void` y `carbon` son derivados directos de esos mismos hues (misma familia,
+   distinta luminosidad) para poder construir profundidad sin salirse de marca.
+   =========================================================================== */
+@theme {
+  /* --- Paleta del brief ---------------------------------------------------- */
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-plum: #540863;
+  --color-mauve: #92487a;
+  --color-rose: #e49ba6;
+  --color-blush: #ffd3d5;
+
+  /* --- Derivados ----------------------------------------------------------- */
+  --color-void: #060309; /* base de pagina: negro con tinte ciruela */
+  --color-carbon: #110a15; /* superficie elevada sobre el void */
+  --color-plum-deep: #2a0432; /* ciruela sombreado para lavados */
+  --color-mauve-soft: #b06e96; /* malva aclarado, texto secundario en claro */
+  --color-cream: #fff5f5; /* blanco tintado para secciones claras */
+
+  /* --- Tipografia ---------------------------------------------------------- */
+  /* `next/font` inyecta estas dos variables en <html>; ya traen su propio
+     stack de fallback con metricas ajustadas. Ver src/lib/fonts.ts. */
+  --font-serif: var(--font-serif-next), Georgia, 'Times New Roman', serif;
+  --font-script: var(--font-script-next), cursive;
+
+  /* Escala fluida. Cada paso interpola entre movil y escritorio. */
+  --text-display: clamp(3.25rem, 13vw, 12rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-hero: clamp(2.75rem, 9.5vw, 8.5rem);
+  --text-hero--line-height: 0.9;
+  --text-hero--letter-spacing: -0.025em;
+
+  --text-h1: clamp(2.5rem, 6.5vw, 5.25rem);
+  --text-h1--line-height: 0.95;
+  --text-h1--letter-spacing: -0.02em;
+
+  --text-h2: clamp(2rem, 4.5vw, 3.5rem);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.015em;
+
+  --text-h3: clamp(1.5rem, 2.4vw, 2.125rem);
+  --text-h3--line-height: 1.12;
+
+  --text-lead: clamp(1.1875rem, 1.7vw, 1.5rem);
+  --text-lead--line-height: 1.55;
+
+  --text-body: clamp(1.0625rem, 1.05vw, 1.1875rem);
+  --text-body--line-height: 1.7;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.22em;
+
+  /* --- Movimiento ---------------------------------------------------------- */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-back: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* --- Layout -------------------------------------------------------------- */
+  --spacing-gutter: clamp(1.25rem, 5vw, 5rem);
+  --spacing-section: clamp(6rem, 14vh, 11rem);
+
+  /* --- Animaciones --------------------------------------------------------- */
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 42s linear infinite;
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 3.5s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes marquee-reverse {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(2%, -3%, 0) scale(1.06);
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+}
+
+/* ===========================================================================
+   BASE
+   =========================================================================== */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* El header fijo no debe tapar la seccion al saltar por anchor. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-paper);
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Evita el salto horizontal por elementos rotados/parallax. */
+    overflow-x: clip;
+  }
+
+  /* Cormorant es un serif ligero: en cuerpo pide algo mas de peso. */
+  p,
+  li {
+    font-weight: 500;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-rose);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Scrollbar discreta, en marca. */
+  @supports (scrollbar-color: auto) {
+    html {
+      scrollbar-color: var(--color-mauve) var(--color-void);
+      scrollbar-width: thin;
+    }
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Bloqueo de scroll sin salto de layout (lo usa el sidebar movil). */
+  body[data-scroll-locked='true'] {
+    overflow: hidden;
+    padding-right: var(--scrollbar-width, 0px);
+  }
+}
+
+/* ===========================================================================
+   UTILIDADES DE MARCA
+   =========================================================================== */
+
+/** Contenedor editorial: ancho maximo generoso, no un `container` centrado seco. */
+@utility shell {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/** Etiqueta pequena en versalitas: el recurso editorial que sustituye a una sans. */
+@utility eyebrow {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/** Palabra en script dentro de un titular serif. Corrige el desajuste optico. */
+@utility script-accent {
+  font-family: var(--font-script);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  /* Los scripts caligraficos tienen x-height baja: suben de tamano y bajan de linea. */
+  font-size: 1.32em;
+  line-height: 0.8;
+  display: inline-block;
+  padding-inline: 0.06em;
+  vertical-align: baseline;
+}
+
+/** Texto con degradado de la paleta. */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-blush) 0%,
+    var(--color-rose) 38%,
+    var(--color-mauve) 100%
+  );
+  background-clip: text;
+  color: transparent;
+  /* Los descendientes del script se cortan sin este respiro. */
+  padding-bottom: 0.08em;
+}
+
+/** Regla fina en marca. */
+@utility hairline {
+  border-color: color-mix(in oklab, var(--color-mauve) 42%, transparent);
+}
+
+/** Grano de pelicula. Mata el aspecto plano de gradiente generado. */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.32;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+  }
+}
+
+/** Superficie de vidrio para el header y las tarjetas flotantes. */
+@utility glass {
+  background-color: color-mix(in oklab, var(--color-void) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/** Desvanecido lateral para las bandas marquee. */
+@utility fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+/** Aisla una capa en su propio composite layer (parallax sin repaints). */
+@utility gpu {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+/* ===========================================================================
+   ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+   ---------------------------------------------------------------------------
+   Todo el parallax y los reveals se apagan aqui de forma global. Los
+   componentes de motion consultan ademas `usePrefersReducedMotion`.
+   =========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

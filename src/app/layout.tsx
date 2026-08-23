@@ -1,0 +1,75 @@
+import type { Metadata, Viewport } from 'next'
+
+import { fontVariables } from '@/lib/fonts'
+import { site } from '@/content/site'
+
+import './globals.css'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — ${site.role}`,
+    template: `%s — ${site.name}`,
+  },
+  description: site.description,
+  keywords: [
+    'creadora de contenido',
+    'content creator',
+    'marketing de contenidos',
+    'social media',
+    'direccion creativa',
+    'portafolio',
+    site.name,
+  ],
+  authors: [{ name: site.name }],
+  creator: site.name,
+  openGraph: {
+    type: 'website',
+    locale: 'es_ES',
+    url: site.url,
+    siteName: site.name,
+    title: `${site.name} — ${site.role}`,
+    description: site.description,
+    images: [
+      {
+        url: '/images/og.webp',
+        width: 1200,
+        height: 630,
+        alt: `${site.name}, ${site.role}`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${site.name} — ${site.role}`,
+    description: site.description,
+    images: ['/images/og.webp'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+  },
+  alternates: { canonical: '/' },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#060309',
+  colorScheme: 'dark',
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="es" className={fontVariables}>
+      <body className="bg-void text-paper min-h-dvh antialiased">
+        {children}
+        {/* Grano global. Va en una capa fija del tamano del viewport en lugar
+            de sobre `<body>`: compositar un overlay de varios miles de pixeles
+            de alto con `mix-blend-mode` cuesta memoria de GPU sin ganar nada. */}
+        <div aria-hidden className="grain pointer-events-none fixed inset-0 z-100" />
+      </body>
+    </html>
+  )
+}
