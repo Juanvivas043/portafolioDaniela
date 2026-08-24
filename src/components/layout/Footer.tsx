@@ -60,22 +60,12 @@ export function Footer() {
             {socials.map((social) => {
               const Icon = social.icon
               return (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2.5 text-fg-muted transition-colors duration-400 ease-expo hover:text-fg-muted"
-                  >
-                    <Icon aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />
-                    <span className="eyebrow">{social.label}</span>
-                    <ArrowUpRight
-                      aria-hidden
-                      className="size-3.5 shrink-0 -translate-x-1 opacity-0 transition-all duration-400 ease-expo group-hover:translate-x-0 group-hover:opacity-100"
-                      strokeWidth={1.5}
-                    />
-                    <span className="sr-only">{social.handle}</span>
-                  </a>
+                <li
+                  key={social.label}
+                  className="inline-flex items-center gap-2.5 text-fg-muted"
+                >
+                  <Icon aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />
+                  <span className="eyebrow">{social.label}</span>
                 </li>
               )
             })}
@@ -97,6 +87,7 @@ export function Footer() {
           <p className="eyebrow text-fg-faint">
             © {year} {site.name}
           </p>
+          <p className="eyebrow text-fg-faint">Desarrollado por JuanDev</p>
           <p className="eyebrow hidden text-fg-faint md:block">{site.role}</p>
           <a
             href="#inicio"

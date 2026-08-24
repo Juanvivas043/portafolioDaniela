@@ -60,7 +60,7 @@ export function Header() {
   return (
     <>
       <a
-        href="#inicio"
+        href="#contenido"
         className="eyebrow sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:bg-blush focus:px-4 focus:py-3 focus:text-ink"
       >
         Saltar al contenido
@@ -91,8 +91,11 @@ export function Header() {
               el rotulo, que va en `whitespace-nowrap`, se mete por debajo de la
               navegacion. */}
           <div className="flex shrink-0 items-baseline gap-4">
+            {/* A la home y no a un ancla: `#inicio` solo existe en la home,
+                asi que desde /contacto o /proyectos el logotipo no llevaba a
+                ninguna parte. */}
             <Link
-              href="#inicio"
+              href="/"
               className={cn(
                 'text-[1.3125rem] leading-[1.15] whitespace-nowrap text-fg transition-opacity duration-500 ease-expo sm:text-[1.5rem]',
                 open ? 'pointer-events-none opacity-0' : 'opacity-100',

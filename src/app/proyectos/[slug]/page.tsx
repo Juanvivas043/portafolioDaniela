@@ -157,16 +157,12 @@ function ProjectFooter() {
           {socials.map((social) => {
             const Icon = social.icon
             return (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors duration-400 ease-expo hover:text-fg-muted"
-                >
-                  <Icon aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />
-                  {social.label}
-                </a>
+              <li
+                key={social.label}
+                className="eyebrow inline-flex items-center gap-2 text-fg-muted"
+              >
+                <Icon aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />
+                {social.label}
               </li>
             )
           })}

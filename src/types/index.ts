@@ -89,7 +89,6 @@ export type SocialLink = {
   label: string
   /** Handle mostrado en pantalla, p. ej. `@daniela.crea`. */
   handle: string
-  href: string
   icon: LucideIcon
 }
 

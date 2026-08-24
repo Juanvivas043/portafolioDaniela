@@ -164,26 +164,21 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
                     key={social.label}
                     className="border-t hairline sm:border-l sm:px-5 sm:first:border-l-0 sm:first:pl-0"
                   >
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-start gap-3 py-5"
-                    >
+                    <div className="flex items-start gap-3 py-5">
                       <Icon
                         aria-hidden="true"
                         strokeWidth={1.25}
-                        className="mt-0.5 size-4 shrink-0 text-accent transition-transform duration-500 ease-expo group-hover:-translate-y-0.5"
+                        className="mt-0.5 size-4 shrink-0 text-accent"
                       />
                       <span className="min-w-0">
-                        <span className="eyebrow block text-fg-faint transition-colors duration-300 group-hover:text-fg">
+                        <span className="eyebrow block text-fg-faint">
                           {social.label}
                         </span>
                         <span className="mt-1.5 block truncate text-[0.9375rem] text-fg-muted">
                           {social.handle}
                         </span>
                       </span>
-                    </a>
+                    </div>
                   </StaggerItem>
                 )
               })}

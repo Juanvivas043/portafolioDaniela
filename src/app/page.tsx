@@ -9,12 +9,11 @@ import { Services } from '@/components/sections/Services'
 import { Timeline } from '@/components/sections/Timeline'
 import { services } from '@/content/services'
 import { site } from '@/content/site'
-import { socials } from '@/content/socials'
 
 /**
  * Ficha de persona para buscadores.
  *
- * Se construye a partir de `site` y `socials` para que no haya una segunda
+ * Se construye a partir de `site` para que no haya una segunda
  * copia de los datos de contacto que pueda quedar desincronizada.
  */
 const personJsonLd = {
@@ -35,7 +34,6 @@ const personJsonLd = {
     addressLocality: site.location,
   },
   knowsAbout: services.map((service) => service.title),
-  sameAs: socials.map((social) => social.href),
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': site.url,
