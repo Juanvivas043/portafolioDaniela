@@ -15,28 +15,28 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="relative isolate flex min-h-dvh flex-col justify-between overflow-x-clip bg-void text-paper">
+    <main className="relative isolate flex min-h-dvh flex-col justify-between overflow-x-clip bg-surface text-fg">
       <div className="shell flex items-center justify-between gap-6 py-6">
         <Link
           href="/"
-          className="text-[1.375rem] leading-none whitespace-nowrap text-paper transition-opacity duration-500 ease-expo hover:opacity-70 sm:text-[1.5rem]"
+          className="text-[1.375rem] leading-none whitespace-nowrap text-fg transition-opacity duration-500 ease-expo hover:opacity-70 sm:text-[1.5rem]"
         >
-          {site.firstName} <span className="script-accent text-rose">{site.lastName}</span>
+          {site.firstName} <span className="script-accent text-accent">{site.lastName}</span>
         </Link>
-        <span className="eyebrow text-mauve-soft">Error 404</span>
+        <span className="eyebrow text-fg-faint">Error 404</span>
       </div>
 
       {/* Cifra a sangre detras del texto: el 404 es la decoracion, no el mensaje. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-[0.06em] bottom-[8%] -z-10 block leading-[0.72] font-serif text-[clamp(11rem,42vw,30rem)] tracking-tight text-blush/[0.06] select-none"
+        className="pointer-events-none absolute -right-[0.06em] bottom-[8%] -z-10 block leading-[0.72] font-serif text-[clamp(11rem,42vw,30rem)] tracking-tight text-fg-faint select-none"
       >
         404
       </span>
 
       <div className="shell grid grow content-center gap-x-8 gap-y-12 py-20 lg:grid-cols-12">
         <div className="lg:col-span-7 lg:col-start-2">
-          <Reveal as="p" variant="fade" duration={0.7} className="eyebrow text-blush/70">
+          <Reveal as="p" variant="fade" duration={0.7} className="eyebrow text-fg-faint">
             Esta página no existe
           </Reveal>
 
@@ -54,7 +54,7 @@ export default function NotFound() {
             as="p"
             variant="up"
             delay={0.28}
-            className="mt-8 max-w-[46ch] text-lead text-paper/70"
+            className="mt-8 max-w-[46ch] text-lead text-fg-muted"
           >
             La dirección que buscabas se movió, cambió de nombre o nunca llegó a
             publicarse. Lo que sí está en pie es el resto del portafolio.
@@ -76,15 +76,15 @@ export default function NotFound() {
           delay={0.45}
           className="lg:col-span-3 lg:col-start-10 lg:self-end"
         >
-          <p className="eyebrow text-mauve-soft">Piezas destacadas</p>
+          <p className="eyebrow text-fg-faint">Piezas destacadas</p>
           <ul className="mt-5 flex flex-col">
             {featuredProjects.map((project, i) => (
               <li key={project.slug}>
                 <Link
                   href={`/proyectos/${project.slug}`}
-                  className="group hairline flex items-baseline gap-4 border-t py-4 text-paper/80 transition-colors duration-500 ease-expo hover:text-blush"
+                  className="group hairline flex items-baseline gap-4 border-t py-4 text-fg-muted transition-colors duration-500 ease-expo hover:text-fg-muted"
                 >
-                  <span aria-hidden className="eyebrow tabular-nums text-mauve-soft">
+                  <span aria-hidden className="eyebrow tabular-nums text-fg-faint">
                     {toIndexLabel(i)}
                   </span>
                   <span className="text-body transition-transform duration-500 ease-expo group-hover:translate-x-1">
@@ -99,10 +99,10 @@ export default function NotFound() {
 
       <div className="hairline border-t">
         <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6">
-          <p className="eyebrow text-mauve-soft">{site.role}</p>
+          <p className="eyebrow text-fg-faint">{site.role}</p>
           <a
             href={`mailto:${site.email}`}
-            className="eyebrow text-blush transition-colors duration-400 ease-expo hover:text-paper"
+            className="eyebrow text-fg-muted transition-colors duration-400 ease-expo hover:text-fg"
           >
             {site.email}
           </a>

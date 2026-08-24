@@ -355,6 +355,34 @@ const items = [
   { file: 'og.webp', w: 1200, h: 630, kind: 'og', tag: 'OPEN GRAPH', label: 'DANIELA JIMÉNEZ' },
 ]
 
+/**
+ * Portadas de las disciplinas del portafolio.
+ *
+ * El sitio ya no lista proyectos sueltos en la home: lista categorias, y cada
+ * una necesita su propia imagen. Van en `categorias/` y no en `proyectos/` para
+ * que al llegar la fotografia real se pueda sustituir un grupo sin tocar el
+ * otro.
+ */
+const CATEGORY_LIST = [
+  { slug: 'social-media', label: 'SOCIAL MEDIA' },
+  { slug: 'audiovisual', label: 'AUDIOVISUAL' },
+  { slug: 'copywriting', label: 'COPYWRITING' },
+  { slug: 'campana', label: 'CAMPAÑA' },
+  { slug: 'branding', label: 'BRANDING' },
+]
+
+CATEGORY_LIST.forEach((category, index) => {
+  const n = String(index + 1).padStart(2, '0')
+  items.push({
+    file: `categorias/${category.slug}-cover.webp`,
+    w: 1400,
+    h: 1050,
+    kind: 'cover',
+    tag: `${n} · DISCIPLINA`,
+    label: category.label,
+  })
+})
+
 PROJECT_LIST.forEach((project, index) => {
   const n = String(index + 1).padStart(2, '0')
   const label = `${project.client} — ${project.title}`
@@ -421,7 +449,10 @@ function formatBytes(bytes) {
 }
 
 async function main() {
-  await mkdir(PROJECTS, { recursive: true })
+  // Las carpetas se derivan de la propia lista en vez de enumerarse a mano:
+  // anadir un grupo nuevo de imagenes no deberia obligar a acordarse de esto.
+  const dirs = new Set(items.map((item) => path.dirname(path.join(IMAGES, item.file))))
+  for (const dir of dirs) await mkdir(dir, { recursive: true })
 
   let total = 0
   for (const item of items) {

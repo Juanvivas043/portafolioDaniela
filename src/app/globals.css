@@ -21,7 +21,29 @@
   --color-carbon: #110a15; /* superficie elevada sobre el void */
   --color-plum-deep: #2a0432; /* ciruela sombreado para lavados */
   --color-mauve-soft: #b06e96; /* malva aclarado, texto secundario en claro */
-  --color-cream: #fff5f5; /* blanco tintado para secciones claras */
+  --color-cream: #fff5f5; /* blanco tintado, base del sitio */
+
+  /* --- Roles semanticos -----------------------------------------------------
+     El sitio es claro. Cada seccion declara un TONO (ver `Section.tsx`) y el
+     tono redefine estos seis roles; los componentes solo usan los roles, nunca
+     un color crudo. Cambiar la temperatura del sitio entero es reescribir los
+     bloques `[data-tone]` de mas abajo, no doscientas clases.
+
+     Los valores de aqui son el tono claro por defecto, y estan elegidos para
+     cumplir contraste sobre `cream`:
+       ink   sobre cream -> 19.6:1
+       plum  sobre cream -> 12.7:1
+       mauve sobre cream ->  6.5:1   (suficiente para texto pequeno)
+       rose  sobre cream ->  2.1:1   (NUNCA texto: solo decoracion)
+     -------------------------------------------------------------------------- */
+  --color-surface: var(--color-cream); /* fondo de la seccion */
+  --color-surface-alt: #ffffff; /* superficie interior, tarjetas y campos */
+  --color-fg: var(--color-ink); /* texto principal */
+  --color-fg-muted: var(--color-plum); /* texto secundario y titulares */
+  --color-fg-faint: var(--color-mauve); /* etiquetas y metadatos */
+  --color-accent: var(--color-plum); /* acento CON requisito de contraste */
+  --color-decor: var(--color-rose); /* acento SIN requisito: filetes, puntos */
+  --color-rule: color-mix(in oklab, var(--color-mauve) 34%, transparent);
 
   /* --- Tipografia ---------------------------------------------------------- */
   /* `next/font` inyecta estas dos variables en <html>; ya traen su propio
@@ -111,6 +133,46 @@
 }
 
 /* ===========================================================================
+   TONOS
+   ---------------------------------------------------------------------------
+   `Section` marca `data-tone` y aqui se redefinen los roles. Como las
+   utilidades de Tailwind resuelven `var(--color-fg)` en tiempo de uso, el
+   mismo `text-fg` da tinta sobre crema y blanco sobre ciruela, sin condicionales
+   en los componentes.
+   =========================================================================== */
+[data-tone='light'] {
+  --color-surface: var(--color-cream);
+  --color-surface-alt: var(--color-paper);
+}
+
+[data-tone='paper'] {
+  --color-surface: var(--color-paper);
+  --color-surface-alt: var(--color-cream);
+}
+
+/* Rosa palo. `mauve` sobre `blush` da 5.5:1, asi que las etiquetas siguen
+   siendo legibles sin subir de tono. */
+[data-tone='blush'] {
+  --color-surface: var(--color-blush);
+  --color-surface-alt: var(--color-cream);
+  --color-rule: color-mix(in oklab, var(--color-plum) 30%, transparent);
+}
+
+/* Ciruela profundo. Es el unico bloque oscuro que queda, reservado a la banda
+   marquee y al pie: da base a la pagina sin devolver el negro. */
+[data-tone='plum'] {
+  --color-surface: var(--color-plum-deep);
+  --color-surface-alt: color-mix(in oklab, var(--color-plum) 55%, var(--color-ink));
+  --color-fg: var(--color-paper);
+  --color-fg-muted: var(--color-blush);
+  /* 72% de blush sobre ciruela mantiene el minimo de 4.5:1 en texto pequeno. */
+  --color-fg-faint: color-mix(in oklab, var(--color-blush) 72%, var(--color-plum-deep));
+  --color-accent: var(--color-rose);
+  --color-decor: var(--color-rose);
+  --color-rule: color-mix(in oklab, var(--color-blush) 30%, transparent);
+}
+
+/* ===========================================================================
    BASE
    =========================================================================== */
 @layer base {
@@ -129,8 +191,8 @@
   }
 
   body {
-    background-color: var(--color-void);
-    color: var(--color-paper);
+    background-color: var(--color-cream);
+    color: var(--color-fg);
     font-family: var(--font-serif);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
@@ -167,8 +229,17 @@
     color: var(--color-ink);
   }
 
+  /* Los titulares respiran mejor en ciruela que en negro puro sobre crema. */
+  h1,
+  h2,
+  h3 {
+    color: var(--color-fg-muted);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-rose);
+    /* Ciruela y no rosa: el rosa sobre crema no llega a 3:1 y el anillo de
+       foco es un indicador funcional, no decoracion. */
+    outline: 2px solid var(--color-plum);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -176,7 +247,7 @@
   /* Scrollbar discreta, en marca. */
   @supports (scrollbar-color: auto) {
     html {
-      scrollbar-color: var(--color-mauve) var(--color-void);
+      scrollbar-color: var(--color-mauve) var(--color-cream);
       scrollbar-width: thin;
     }
   }
@@ -233,9 +304,9 @@
 @utility text-gradient {
   background-image: linear-gradient(
     100deg,
-    var(--color-blush) 0%,
-    var(--color-rose) 38%,
-    var(--color-mauve) 100%
+    var(--color-plum) 0%,
+    var(--color-mauve) 45%,
+    var(--color-plum-deep) 100%
   );
   background-clip: text;
   color: transparent;
@@ -245,7 +316,7 @@
 
 /** Regla fina en marca. */
 @utility hairline {
-  border-color: color-mix(in oklab, var(--color-mauve) 42%, transparent);
+  border-color: var(--color-rule);
 }
 
 /** Grano de pelicula. Mata el aspecto plano de gradiente generado. */
@@ -259,8 +330,10 @@
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    opacity: 0.32;
-    mix-blend-mode: overlay;
+    /* Sobre fondo claro el modo "overlay" no se aprecia; "multiply" a baja
+       opacidad da la misma textura de papel sin ensuciar el color. */
+    opacity: 0.16;
+    mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
     background-size: 140px 140px;
   }
@@ -268,7 +341,7 @@
 
 /** Superficie de vidrio para el header y las tarjetas flotantes. */
 @utility glass {
-  background-color: color-mix(in oklab, var(--color-void) 72%, transparent);
+  background-color: color-mix(in oklab, var(--color-cream) 78%, transparent);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
 }

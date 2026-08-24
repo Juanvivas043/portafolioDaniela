@@ -20,7 +20,7 @@ export function About() {
   const backdropWord = about.process[0]?.title ?? 'Escuchar'
 
   return (
-    <Section id="sobre-mi" tone="void" aria-labelledby={TITLE_ID}>
+    <Section id="sobre-mi" tone="light" aria-labelledby={TITLE_ID}>
       <Parallax
         speed={0.26}
         smooth={false}
@@ -30,7 +30,7 @@ export function About() {
         // del documento y aparece scroll horizontal en movil.
         className="pointer-events-none absolute inset-x-0 top-[46%] -z-10 select-none overflow-hidden"
       >
-        <span className="block -translate-x-[0.06em] whitespace-nowrap font-serif text-[clamp(6rem,21vw,17rem)] leading-none tracking-tight text-blush/[0.055] uppercase">
+        <span className="block -translate-x-[0.06em] whitespace-nowrap font-serif text-[clamp(6rem,21vw,17rem)] leading-none tracking-tight text-fg-faint/12 uppercase">
           {backdropWord}
         </span>
       </Parallax>
@@ -61,8 +61,8 @@ export function About() {
                 variant={index === 0 ? 'blur' : 'up'}
                 className={cn(
                   index === 0
-                    ? 'text-lead text-paper first-letter:float-left first-letter:mt-[0.12em] first-letter:mr-3 first-letter:text-[3.6rem] first-letter:leading-[0.72] first-letter:text-rose sm:first-letter:text-[4.75rem]'
-                    : 'text-body text-paper/70',
+                    ? 'text-lead text-fg first-letter:float-left first-letter:mt-[0.12em] first-letter:mr-3 first-letter:text-[3.6rem] first-letter:leading-[0.72] first-letter:text-accent sm:first-letter:text-[4.75rem]'
+                    : 'text-body text-fg-muted',
                 )}
               >
                 {paragraph}
@@ -77,10 +77,10 @@ export function About() {
             amount={0.4}
             className="mt-14 flex flex-col items-end gap-3"
           >
-            <span aria-hidden className="block h-px w-24 bg-mauve/60" />
+            <span aria-hidden className="block h-px w-24 bg-rule" />
             <p className="max-w-[16ch] text-right text-h3 sm:max-w-[20ch]">
               <span
-                className="script-accent text-rose"
+                className="script-accent text-accent"
                 // `script-accent` fija interlineado 0.8 para encajar una palabra
                 // suelta en un titular; con la firma a dos lineas se solaparian.
                 style={{ lineHeight: 1.05 }}
@@ -88,7 +88,7 @@ export function About() {
                 {about.signature}
               </span>
             </p>
-            <span className="eyebrow text-blush/60">{site.name}</span>
+            <span className="eyebrow text-fg-faint">{site.name}</span>
           </Reveal>
         </div>
 
@@ -96,7 +96,7 @@ export function About() {
         <div className="relative self-start pb-[14%] lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:pt-32 lg:pb-0">
           <span
             aria-hidden
-            className="eyebrow absolute -left-7 top-36 hidden text-blush/65 [writing-mode:vertical-rl] xl:block"
+            className="eyebrow absolute -left-7 top-36 hidden text-fg-faint [writing-mode:vertical-rl] xl:block"
           >
             {site.location} — {site.timezone}
           </span>
@@ -146,13 +146,13 @@ export function About() {
             variant="up"
             className="border-l hairline pl-4 sm:pl-6"
           >
-            <span className="block text-h2 tabular-nums text-paper">
+            <span className="block text-h2 tabular-nums text-fg">
               {stat.value}
               {stat.suffix ? (
-                <span className="text-rose">{stat.suffix}</span>
+                <span className="text-accent">{stat.suffix}</span>
               ) : null}
             </span>
-            <span className="eyebrow mt-3 block max-w-[18ch] text-blush/70">
+            <span className="eyebrow mt-3 block max-w-[18ch] text-fg-faint">
               {stat.label}
             </span>
           </StaggerItem>
@@ -161,8 +161,8 @@ export function About() {
 
       <div className="mt-28 lg:mt-36">
         <Reveal as="div" variant="fade" duration={0.7} className="flex items-center gap-4">
-          <span className="eyebrow text-blush/75">Cómo trabajo</span>
-          <span aria-hidden className="h-px flex-1 bg-mauve/50" />
+          <span className="eyebrow text-fg-faint">Cómo trabajo</span>
+          <span aria-hidden className="h-px flex-1 bg-rule" />
         </Reveal>
 
         <Stagger
@@ -178,11 +178,11 @@ export function About() {
               variant="up"
               className="border-t hairline pt-6 pb-8 sm:pb-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pb-0 lg:pl-6"
             >
-              <span className="eyebrow tabular-nums text-rose">
+              <span className="eyebrow tabular-nums text-accent">
                 {toIndexLabel(index)}
               </span>
               <h3 className="mt-4 text-h3">{step.title}</h3>
-              <p className="mt-3 max-w-[34ch] text-body text-paper/65">
+              <p className="mt-3 max-w-[34ch] text-body text-fg-muted">
                 {step.description}
               </p>
             </StaggerItem>

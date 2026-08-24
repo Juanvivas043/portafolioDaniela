@@ -1,6 +1,6 @@
 'use client'
 
-import { Plus } from 'lucide-react'
+import { ArrowUpRight, Plus } from 'lucide-react'
 import { motion, useSpring } from 'motion/react'
 import { useState, type PointerEvent as ReactPointerEvent } from 'react'
 
@@ -26,12 +26,12 @@ export function Services() {
   const [openSlug, setOpenSlug] = useState<string | null>(null)
 
   return (
-    <Section id="servicios" tone="light" aria-labelledby={TITLE_ID}>
+    <Section id="servicios" tone="paper" aria-labelledby={TITLE_ID}>
       {/* Etiqueta de margen: solo cabe cuando la ventana supera el ancho del
           shell mas sus canales, de ahi el breakpoint a medida. */}
       <span
         aria-hidden
-        className="eyebrow pointer-events-none absolute top-1/2 left-8 hidden -translate-y-1/2 rotate-180 text-mauve/80 [writing-mode:vertical-rl] min-[1750px]:block"
+        className="eyebrow pointer-events-none absolute top-1/2 left-8 hidden -translate-y-1/2 rotate-180 text-fg-faint [writing-mode:vertical-rl] min-[1750px]:block"
       >
         Servicios — 02
       </span>
@@ -39,7 +39,6 @@ export function Services() {
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
         <SectionHeading
           className="lg:col-span-7"
-          tone="light"
           index="02"
           eyebrow="Servicios"
           title="Cinco formas de trabajar contigo"
@@ -103,7 +102,7 @@ export function Services() {
           href="#contacto"
           variant="outline"
           size="md"
-          className="self-start text-plum hover:border-plum sm:self-auto"
+          className="self-start text-plum hover:border-rule sm:self-auto"
         >
           Hablemos del proyecto
         </ButtonLink>
@@ -157,25 +156,38 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
       inert={!isOpen}
       className="grid gap-10 pb-14 lg:grid-cols-12 lg:gap-x-8"
     >
-      <p className="text-lead text-plum lg:col-span-5 lg:col-start-2">
+      <p className="text-lead text-fg-muted lg:col-span-5 lg:col-start-2">
         {service.description}
       </p>
 
       <div className="lg:col-span-4 lg:col-start-8">
-        <p className="eyebrow text-mauve">Entregables</p>
+        <p className="eyebrow text-fg-faint">Entregables</p>
         <ul className="mt-5">
           {service.deliverables.map((deliverable, i) => (
             <li
               key={deliverable}
-              className="flex gap-5 border-t hairline py-4 text-body text-ink/85"
+              className="flex gap-5 border-t hairline py-4 text-body text-fg"
             >
-              <span className="eyebrow shrink-0 pt-[0.55em] text-mauve">
+              <span className="eyebrow shrink-0 pt-[0.55em] text-fg-faint">
                 {toIndexLabel(i)}
               </span>
               <span>{deliverable}</span>
             </li>
           ))}
         </ul>
+
+        <ButtonLink
+          href={service.href}
+          variant="ghost"
+          className="mt-7"
+          // Sin el nombre del servicio, un lector de pantalla oiria cinco
+          // enlaces identicos llamados «Ver servicio».
+          aria-label={`Ver el servicio de ${service.title}`}
+          tabIndex={isOpen ? undefined : -1}
+        >
+          Ver servicio
+          <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={1.5} />
+        </ButtonLink>
       </div>
     </div>
   )
@@ -219,7 +231,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
         <span
           className={cn(
             'eyebrow shrink-0 pt-[0.9em] tabular-nums transition-colors duration-500 ease-expo lg:pt-0',
-            isOpen ? 'text-plum' : 'text-mauve group-hover:text-plum',
+            isOpen ? 'text-plum' : 'text-fg-faint group-hover:text-plum',
           )}
         >
           {toIndexLabel(index)}
@@ -231,8 +243,8 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
               className={cn(
                 'grid h-9 w-9 shrink-0 place-items-center border transition duration-500 ease-expo',
                 isOpen
-                  ? 'border-plum bg-plum text-cream'
-                  : 'hairline text-plum opacity-45 group-hover:border-plum group-hover:opacity-100',
+                  ? 'border-transparent bg-plum text-blush'
+                  : 'hairline text-plum opacity-45 group-hover:border-rule group-hover:opacity-100',
               )}
             >
               <Icon className="h-4 w-4" strokeWidth={1.25} aria-hidden />
@@ -247,7 +259,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
             </span>
           </span>
 
-          <span className="mt-4 block max-w-[42ch] text-body text-mauve lg:col-span-5 lg:mt-0 lg:max-w-none lg:justify-self-end lg:text-right">
+          <span className="mt-4 block max-w-[42ch] text-body text-fg-faint lg:col-span-5 lg:mt-0 lg:max-w-none lg:justify-self-end lg:text-right">
             {service.summary}
           </span>
         </span>

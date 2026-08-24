@@ -11,7 +11,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg'
  * exterior a la caja, asi que no se ve afectado.
  */
 const BASE =
-  'group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-[2px] eyebrow whitespace-nowrap transition-colors duration-500 ease-expo disabled:pointer-events-none disabled:opacity-40'
+  'group relative inline-flex cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-[2px] eyebrow whitespace-nowrap transition-colors duration-500 ease-expo disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40'
 
 const SIZE: Record<ButtonSize, string> = {
   sm: 'px-5 py-2.5',
@@ -19,10 +19,18 @@ const SIZE: Record<ButtonSize, string> = {
   lg: 'px-9 py-4.5',
 }
 
+/**
+ * Reposo OSCURO, hover claro.
+ *
+ * Sobre un sitio claro el boton tiene que pesar, y el barrido lo aclara al
+ * pasar por encima. El texto termina en tinta porque para entonces detras hay
+ * rosa palo: es el par que mantiene el contraste durante y despues del
+ * barrido, no solo al final.
+ */
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: 'bg-blush text-ink hover:text-blush',
-  outline: 'border hairline text-blush hover:border-blush hover:text-ink',
-  ghost: 'px-0 text-blush hover:text-paper',
+  primary: 'bg-plum-deep text-blush hover:text-ink',
+  outline: 'border border-plum text-plum hover:border-transparent hover:text-ink',
+  ghost: 'px-0 text-fg-muted hover:text-accent',
 }
 
 function styles(variant: ButtonVariant, size: ButtonSize, className?: string) {
@@ -45,13 +53,12 @@ function Sweep({ variant }: { variant: ButtonVariant }) {
     )
   }
 
+  // Un unico relleno para las dos variantes solidas: el boton siempre se
+  // ACLARA al pasar por encima, arranque relleno u outline.
   return (
     <span
       aria-hidden
-      className={cn(
-        'absolute inset-0 origin-right scale-x-0 transition-transform duration-500 ease-expo group-hover:origin-left group-hover:scale-x-100',
-        variant === 'primary' ? 'bg-plum-deep' : 'bg-blush',
-      )}
+      className="absolute inset-0 origin-right scale-x-0 bg-blush transition-transform duration-500 ease-expo group-hover:origin-left group-hover:scale-x-100"
     />
   )
 }

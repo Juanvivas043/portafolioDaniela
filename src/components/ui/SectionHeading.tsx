@@ -16,7 +16,6 @@ export type SectionHeadingProps = {
   titleId?: string
   className?: string
   titleClassName?: string
-  tone?: 'dark' | 'light'
 }
 
 export function SectionHeading({
@@ -30,16 +29,9 @@ export function SectionHeading({
   titleId,
   className,
   titleClassName,
-  tone = 'dark',
 }: SectionHeadingProps) {
   const Title = titleAs
   const centered = align === 'center'
-
-  // `rose` sobre claro no llega a contraste de texto: en claro el indice va en
-  // ciruela y solo la regla conserva el acento.
-  const indexColor = tone === 'dark' ? 'text-rose' : 'text-plum'
-  const eyebrowColor = tone === 'dark' ? 'text-blush/75' : 'text-mauve'
-  const descriptionColor = tone === 'dark' ? 'text-paper/70' : 'text-plum/80'
 
   return (
     <header
@@ -59,9 +51,9 @@ export function SectionHeading({
         )}
       >
         {index ? (
-          <span className={cn('eyebrow tabular-nums', indexColor)}>{index}</span>
+          <span className="eyebrow tabular-nums text-accent">{index}</span>
         ) : null}
-        <span className={cn('eyebrow', eyebrowColor)}>{eyebrow}</span>
+        <span className="eyebrow text-fg-faint">{eyebrow}</span>
         {/* La regla nace corta y crece hacia la derecha al entrar: el recorte
             convierte el desplazamiento del hijo en una extension de la linea. */}
         <span className="hidden h-px flex-1 overflow-hidden sm:block">
@@ -74,10 +66,7 @@ export function SectionHeading({
           >
             <span
               aria-hidden
-              className={cn(
-                'block h-px w-full',
-                tone === 'dark' ? 'bg-mauve/60' : 'bg-plum/35',
-              )}
+              className="block h-px w-full bg-rule"
             />
           </Reveal>
         </span>
@@ -107,9 +96,8 @@ export function SectionHeading({
           variant="up"
           delay={0.28}
           className={cn(
-            'mt-7 max-w-[52ch] text-lead',
+            'mt-7 max-w-[52ch] text-lead text-fg-muted',
             centered && 'mx-auto',
-            descriptionColor,
           )}
         >
           {description}

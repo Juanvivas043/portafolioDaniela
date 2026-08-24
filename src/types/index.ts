@@ -19,6 +19,11 @@ export type Service = {
   description: string
   /** Entregables concretos. */
   deliverables: string[]
+  /**
+   * Destino del enlace del servicio. Hoy apunta a la pagina de «en
+   * construcción»; cada servicio tendra la suya propia mas adelante.
+   */
+  href: string
   icon: LucideIcon
 }
 

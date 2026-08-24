@@ -2,19 +2,13 @@ import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
 
-export type SectionTone = 'void' | 'carbon' | 'plum' | 'light'
-
 /**
- * Cada tono fija fondo Y color de texto por defecto. Asi una seccion clara no
- * tiene que repetir `text-ink` en cada hijo, y el contraste queda decidido en
- * un unico sitio.
+ * Tonos del sitio, de mas claro a mas oscuro.
+ *
+ * El sitio es predominantemente claro: `plum` esta reservado a acentos
+ * puntuales (la banda marquee y el pie), no a secciones de contenido.
  */
-const TONE: Record<SectionTone, string> = {
-  void: 'bg-void text-paper',
-  carbon: 'bg-carbon text-paper',
-  plum: 'bg-plum-deep text-blush',
-  light: 'bg-cream text-ink',
-}
+export type SectionTone = 'light' | 'paper' | 'blush' | 'plum'
 
 export type SectionProps = {
   id: string
@@ -26,9 +20,17 @@ export type SectionProps = {
   'aria-labelledby'?: string
 }
 
+/**
+ * Contenedor de seccion.
+ *
+ * Solo marca `data-tone`: los colores concretos viven en `globals.css`, que
+ * redefine ahi los roles (`--color-surface`, `--color-fg`, ...). Por eso los
+ * hijos escriben `text-fg` o `border-rule` y nunca un color crudo; asi la
+ * misma seccion funciona sobre crema o sobre ciruela sin condicionales.
+ */
 export function Section({
   id,
-  tone = 'void',
+  tone = 'light',
   className,
   children,
   contained = true,
@@ -37,11 +39,11 @@ export function Section({
   return (
     <section
       id={id}
+      data-tone={tone}
       aria-labelledby={labelledBy}
       // `isolate` mantiene los halos y las capas de mezcla dentro de la seccion.
       className={cn(
-        'relative isolate scroll-mt-24 py-section',
-        TONE[tone],
+        'relative isolate scroll-mt-24 bg-surface py-section text-fg',
         className,
       )}
     >

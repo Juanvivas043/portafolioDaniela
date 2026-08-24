@@ -29,7 +29,7 @@ function DrawnRule({
   delay?: number
 }) {
   const reduced = usePrefersReducedMotion()
-  const tone = accent ? 'bg-rose/70' : 'bg-mauve/40'
+  const tone = accent ? 'bg-decor/70' : 'bg-rule'
 
   if (reduced) {
     return <span aria-hidden className={cn('block h-px w-full', tone)} />
@@ -57,7 +57,7 @@ export function Timeline() {
   return (
     <Section
       id="trayectoria"
-      tone="carbon"
+      tone="light"
       contained={false}
       aria-labelledby="trayectoria-titulo"
     >
@@ -72,7 +72,7 @@ export function Timeline() {
           // Marginalia decorativa: repite el rotulo de la seccion. Fuera del arbol
           // de accesibilidad no se anuncia dos veces y queda exenta del minimo
           // de contraste, que es lo que permite dejarla en un susurro.
-          className="eyebrow absolute top-1/2 left-[1.4vw] hidden -translate-y-1/2 rotate-180 text-paper/20 [writing-mode:vertical-rl] xl:block"
+          className="eyebrow absolute top-1/2 left-[1.4vw] hidden -translate-y-1/2 rotate-180 text-fg-muted [writing-mode:vertical-rl] xl:block"
         >
           Trayectoria · {primerAno} — Actualidad
         </span>
@@ -95,9 +95,9 @@ export function Timeline() {
           duration={0.7}
           className="mt-20 hidden grid-cols-12 gap-x-10 pb-5 lg:grid"
         >
-          <span className="eyebrow col-span-2 text-paper/60">Periodo</span>
-          <span className="eyebrow col-span-5 text-paper/60">Empresa y rol</span>
-          <span className="eyebrow col-span-4 col-start-9 text-paper/60">
+          <span className="eyebrow col-span-2 text-fg-muted">Periodo</span>
+          <span className="eyebrow col-span-5 text-fg-muted">Empresa y rol</span>
+          <span className="eyebrow col-span-4 col-start-9 text-fg-muted">
             Lo que dejé
           </span>
         </Reveal>
@@ -121,7 +121,7 @@ export function Timeline() {
                 >
                   <Parallax speed={0.22} className="w-full">
                     <span
-                      className="block text-right leading-none tracking-[-0.045em] whitespace-nowrap text-rose/[0.07]"
+                      className="block text-right leading-none tracking-[-0.045em] whitespace-nowrap text-accent/12"
                       style={{ fontSize: 'clamp(6rem, 15vw, 14rem)' }}
                     >
                       {item.startYear}
@@ -146,11 +146,11 @@ export function Timeline() {
                       <span className="relative flex h-2.5 w-2.5 shrink-0">
                         <span
                           aria-hidden
-                          className="absolute inset-0 animate-pulse-soft rounded-full bg-rose"
+                          className="absolute inset-0 animate-pulse-soft rounded-full bg-decor"
                         />
                         <span
                           aria-hidden
-                          className="absolute inset-[3px] rounded-full bg-rose"
+                          className="absolute inset-[3px] rounded-full bg-decor"
                         />
                         <span className="sr-only">Puesto actual</span>
                       </span>
@@ -159,7 +159,7 @@ export function Timeline() {
                       dateTime={String(item.startYear)}
                       className={cn(
                         'eyebrow tabular-nums',
-                        actual ? 'text-rose' : 'text-blush/70',
+                        actual ? 'text-accent' : 'text-fg-faint',
                       )}
                     >
                       {item.period}
@@ -173,7 +173,7 @@ export function Timeline() {
                       duration={0.85}
                       delay={0.1}
                       className={cn(
-                        actual ? 'text-h2 text-paper' : 'text-h3 text-paper/90',
+                        actual ? 'text-h2 text-fg' : 'text-h3 text-fg-muted',
                       )}
                     >
                       {item.company}
@@ -186,7 +186,7 @@ export function Timeline() {
                       delay={0.18}
                       className={cn(
                         'mt-3 text-lead',
-                        actual ? 'text-blush' : 'text-paper/75',
+                        actual ? 'text-fg-muted' : 'text-fg-muted',
                       )}
                     >
                       {item.role}
@@ -197,7 +197,7 @@ export function Timeline() {
                       variant="up"
                       duration={0.8}
                       delay={0.24}
-                      className="mt-6 max-w-[54ch] text-base leading-relaxed text-paper/60"
+                      className="mt-6 max-w-[54ch] text-base leading-relaxed text-fg-muted"
                     >
                       {item.description}
                     </Reveal>
@@ -209,7 +209,7 @@ export function Timeline() {
                       variant="fade"
                       duration={0.7}
                       delay={0.14}
-                      className="eyebrow text-paper/60"
+                      className="eyebrow text-fg-muted"
                     >
                       {item.location}
                     </Reveal>
@@ -227,13 +227,13 @@ export function Timeline() {
                           key={highlight}
                           variant="up"
                           duration={0.7}
-                          className="flex gap-4 text-base leading-relaxed text-paper/70"
+                          className="flex gap-4 text-base leading-relaxed text-fg-muted"
                         >
                           <span
                             aria-hidden
                             className={cn(
                               'mt-[0.85em] h-px w-5 shrink-0',
-                              actual ? 'bg-rose/70' : 'bg-mauve/60',
+                              actual ? 'bg-decor/70' : 'bg-rule',
                             )}
                           />
                           <span>{highlight}</span>
@@ -250,10 +250,10 @@ export function Timeline() {
         <DrawnRule />
 
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 pt-6">
-          <span className="eyebrow text-paper/60">
+          <span className="eyebrow text-fg-muted">
             {rows.length} puestos · Caracas, Venezuela
           </span>
-          <span className="eyebrow tabular-nums text-paper/60">
+          <span className="eyebrow tabular-nums text-fg-muted">
             {primerAno} — Actualidad
           </span>
         </div>

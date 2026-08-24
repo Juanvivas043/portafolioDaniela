@@ -55,7 +55,7 @@ const controlBase = cn(
   'placeholder:text-current/35 placeholder:italic',
   // El box-shadow engrosa la regla al enfocar sin empujar el layout, cosa que
   // si haria cambiar `border-b` a `border-b-2`.
-  'focus:border-rose focus:shadow-[0_1px_0_0_var(--color-rose)] focus:outline-none',
+  'focus:border-decor focus:shadow-[0_1px_0_0_var(--color-rose)] focus:outline-none',
   'disabled:cursor-not-allowed disabled:opacity-45',
   // El foco propio del campo ya es la regla: el outline global sobraria.
   'focus-visible:outline-none',
@@ -63,7 +63,7 @@ const controlBase = cn(
 
 /** Estado de error: la regla se tine y se engrosa de forma permanente. */
 const controlInvalid =
-  'border-rose/70 shadow-[0_1px_0_0_color-mix(in_oklab,var(--color-rose)_70%,transparent)]'
+  'border-decor shadow-[0_1px_0_0_color-mix(in_oklab,var(--color-rose)_70%,transparent)]'
 
 export type FieldProps = {
   label: string
@@ -97,12 +97,12 @@ export function Field({
         htmlFor={htmlFor}
         className={cn(
           'eyebrow mb-1 block transition-colors duration-300',
-          error ? 'text-rose' : 'text-current/55',
+          error ? 'text-accent' : 'text-current/55',
         )}
       >
         {label}
         {required ? (
-          <span aria-hidden="true" className="text-rose">
+          <span aria-hidden="true" className="text-accent">
             {' '}
             *
           </span>
@@ -121,7 +121,7 @@ export function Field({
         <p
           id={errorId(htmlFor)}
           role="alert"
-          className="mt-2 text-[0.8125rem] leading-snug text-rose"
+          className="mt-2 text-[0.8125rem] leading-snug text-accent"
         >
           {error}
         </p>

@@ -36,10 +36,10 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
   return (
     <Section
       id={id}
-      tone="plum"
+      tone="paper"
       contained={false}
       aria-labelledby={titleId}
-      className={cn('bg-linear-to-b from-plum-deep from-30% to-void', className)}
+      className={cn('bg-linear-to-b from-blush from-0% to-surface to-55%', className)}
     >
       <div
         aria-hidden
@@ -52,7 +52,7 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
           className="-top-32 -right-24 opacity-70"
         />
         <ParallaxGlow
-          color="var(--color-mauve)"
+          color="var(--color-rose)"
           size={40}
           speed={0.16}
           className="-bottom-40 -left-32"
@@ -64,7 +64,7 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
           // Marginalia decorativa: repite el rotulo de la seccion. Fuera del arbol
           // de accesibilidad no se anuncia dos veces y queda exenta del minimo
           // de contraste, que es lo que permite dejarla en un susurro.
-          className="eyebrow absolute top-1/2 right-[1.4vw] hidden -translate-y-1/2 text-blush/20 [writing-mode:vertical-rl] xl:block"
+          className="eyebrow absolute top-1/2 right-[1.4vw] hidden -translate-y-1/2 text-fg-faint [writing-mode:vertical-rl] xl:block"
         >
           Hablemos · {site.location}
         </span>
@@ -88,20 +88,20 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
               delay={0.12}
               className="mt-14 max-w-xl"
             >
-              <p className="eyebrow text-blush/65">Correo directo</p>
+              <p className="eyebrow text-fg-faint">Correo directo</p>
               <a
                 href={`mailto:${site.email}`}
                 className="group mt-4 inline-block max-w-full"
               >
-                <span className="block max-w-full text-h3 leading-none wrap-break-word text-paper transition-colors duration-500 ease-expo group-hover:text-blush sm:text-h2">
+                <span className="block max-w-full text-h3 leading-none wrap-break-word text-fg transition-colors duration-500 ease-expo group-hover:text-fg-muted sm:text-h2">
                   {site.email}
                 </span>
                 {/* Regla base siempre visible; el acento la recorre al pasar. */}
                 <span
                   aria-hidden
-                  className="relative mt-4 block h-px w-full bg-blush/25"
+                  className="relative mt-4 block h-px w-full bg-rule"
                 >
-                  <span className="absolute inset-0 origin-right scale-x-0 bg-rose transition-transform duration-700 ease-expo group-hover:origin-left group-hover:scale-x-100" />
+                  <span className="absolute inset-0 origin-right scale-x-0 bg-decor transition-transform duration-700 ease-expo group-hover:origin-left group-hover:scale-x-100" />
                 </span>
               </a>
             </Reveal>
@@ -118,14 +118,14 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
                   key={dato.label}
                   className="flex items-baseline justify-between gap-6 border-t hairline py-4"
                 >
-                  <span className="eyebrow shrink-0 text-blush/65">
+                  <span className="eyebrow shrink-0 text-fg-faint">
                     {dato.label}
                   </span>
-                  <span className="text-right text-body text-paper">
+                  <span className="text-right text-body text-fg">
                     {dato.href ? (
                       <a
                         href={dato.href}
-                        className="tabular-nums underline decoration-mauve underline-offset-[6px] transition-colors duration-300 hover:text-blush hover:decoration-rose"
+                        className="tabular-nums underline decoration-mauve underline-offset-[6px] transition-colors duration-300 hover:text-fg-muted hover:decoration-rose"
                       >
                         {dato.value}
                       </a>
@@ -140,11 +140,11 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
                 as="li"
                 className="flex items-baseline justify-between gap-6 border-y hairline py-4"
               >
-                <span className="eyebrow shrink-0 text-blush/65">Estado</span>
-                <span className="flex items-center gap-3 text-right text-body text-paper">
+                <span className="eyebrow shrink-0 text-fg-faint">Estado</span>
+                <span className="flex items-center gap-3 text-right text-body text-fg">
                   <span
                     aria-hidden
-                    className="size-1.5 shrink-0 animate-pulse-soft rounded-full bg-rose"
+                    className="size-1.5 shrink-0 animate-pulse-soft rounded-full bg-decor"
                   />
                   {site.availability}
                 </span>
@@ -173,13 +173,13 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
                       <Icon
                         aria-hidden="true"
                         strokeWidth={1.25}
-                        className="mt-0.5 size-4 shrink-0 text-rose transition-transform duration-500 ease-expo group-hover:-translate-y-0.5"
+                        className="mt-0.5 size-4 shrink-0 text-accent transition-transform duration-500 ease-expo group-hover:-translate-y-0.5"
                       />
                       <span className="min-w-0">
-                        <span className="eyebrow block text-blush/75 transition-colors duration-300 group-hover:text-paper">
+                        <span className="eyebrow block text-fg-faint transition-colors duration-300 group-hover:text-fg">
                           {social.label}
                         </span>
-                        <span className="mt-1.5 block truncate text-[0.9375rem] text-paper/60">
+                        <span className="mt-1.5 block truncate text-[0.9375rem] text-fg-muted">
                           {social.handle}
                         </span>
                       </span>
@@ -203,22 +203,22 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
             amount={0.15}
             className="lg:col-span-5 lg:col-start-8 lg:mt-32"
           >
-            <div className="relative bg-void/55 p-6 sm:p-10">
+            <div className="relative bg-surface/70 p-6 sm:p-10">
               <span
                 aria-hidden
-                className="absolute inset-x-0 top-0 h-px bg-rose/60"
+                className="absolute inset-x-0 top-0 h-px bg-decor/60"
               />
-              <p className="eyebrow flex items-center gap-2 text-blush/65">
+              <p className="eyebrow flex items-center gap-2 text-fg-faint">
                 Formulario
                 <ArrowUpRight
                   aria-hidden="true"
                   strokeWidth={1.25}
-                  className="size-3.5 text-rose"
+                  className="size-3.5 text-accent"
                 />
               </p>
-              <h3 className="mt-4 text-h3 leading-tight text-paper">
+              <h3 className="mt-4 text-h3 leading-tight text-fg">
                 Deja tu mensaje y{' '}
-                <span className="script-accent text-rose">te respondo</span>
+                <span className="script-accent text-accent">te respondo</span>
               </h3>
               <ContactForm className="mt-9" />
             </div>

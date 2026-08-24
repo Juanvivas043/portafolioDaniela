@@ -107,7 +107,34 @@ toca ni una línea de maquetación. Busca `TODO(daniela)` para encontrarlos todo
 | `src/content/projects.ts` | Los 6 proyectos del portafolio. |
 | `src/content/experience.ts` | La trayectoria profesional. |
 | `src/content/socials.ts` | Redes sociales y enlaces. |
+| `src/content/categories.ts` | Las 5 disciplinas del portafolio y a dónde enlazan. |
 | `src/content/navigation.ts` | Orden de las secciones. Reordenar aquí reordena el sitio entero. |
+
+# Estructura de rutas
+
+| Ruta | Qué es |
+| --- | --- |
+| `/` | La home larga con las seis secciones. |
+| `/contacto` | Página de contacto. Reutiliza la misma sección `<Contact />` de la home. |
+| `/en-construccion` | Marcador temporal. Ahí apuntan hoy las disciplinas y los servicios. |
+| `/proyectos/[slug]` | Ficha de cada proyecto. Hoy no hay enlaces hacia ellas: las listará cada página de disciplina cuando exista. |
+
+**Lo siguiente** es dar página propia a cada disciplina y a cada servicio.
+Cuando toque, basta con cambiar el campo `href` en `src/content/categories.ts`
+y en `src/content/services.ts`: ningún componente construye rutas por su cuenta.
+
+# Color
+
+El sitio es claro. Cada sección declara un **tono** (`light`, `paper`, `blush`,
+`plum`) y `globals.css` redefine ahí seis roles: `surface`, `fg`, `fg-muted`,
+`fg-faint`, `accent`, `decor` y `rule`.
+
+Los componentes usan **solo los roles** (`text-fg-muted`, `border-rule`…), nunca
+un color crudo. Cambiar la temperatura del sitio entero es reescribir los bloques
+`[data-tone]` de `globals.css`, no doscientas clases.
+
+Regla de contraste: sobre fondo claro, `rose` **nunca** es color de texto (2,1:1).
+Es decoración: filetes, puntos y halos.
 
 ## Tipografías
 

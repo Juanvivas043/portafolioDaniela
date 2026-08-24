@@ -134,7 +134,7 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
           aria-label="Menú de navegación"
           tabIndex={-1}
           {...panelMotion}
-          className="hairline fixed top-0 right-0 z-80 flex h-dvh w-[84%] max-w-104 flex-col overflow-x-clip overflow-y-auto border-l bg-carbon lg:hidden"
+          className="hairline fixed top-0 right-0 z-80 flex h-dvh w-[84%] max-w-104 flex-col overflow-x-clip overflow-y-auto border-l bg-surface-alt lg:hidden"
         >
           {/* Firma en script recortada por el borde: da profundidad al panel
               sin competir con los enlaces. */}
@@ -150,11 +150,11 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
                 propio `border-t`, y las dos reglas separadas por el `mt-10`
                 dibujaban una franja vacia entre el rotulo y «Inicio». */}
             <div className="flex items-baseline justify-between pb-4">
-              <span className="eyebrow text-mauve-soft">{site.role}</span>
+              <span className="eyebrow text-fg-faint">{site.role}</span>
               <button
                 type="button"
                 onClick={onClose}
-                className="group eyebrow relative cursor-pointer text-blush"
+                className="group eyebrow relative cursor-pointer text-fg-muted"
               >
                 Cerrar
                 <span
@@ -214,16 +214,16 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
               className="hairline mt-auto space-y-6 border-t pt-8"
             >
               <div className="space-y-1.5">
-                <p className="eyebrow text-mauve-soft">Escríbeme</p>
+                <p className="eyebrow text-fg-faint">Escríbeme</p>
                 <a
                   href={`mailto:${site.email}`}
-                  className="block text-lead wrap-break-word text-blush underline decoration-mauve underline-offset-[6px] transition-colors duration-400 hover:text-paper"
+                  className="block text-lead wrap-break-word text-fg-muted underline decoration-mauve underline-offset-[6px] transition-colors duration-400 hover:text-fg"
                 >
                   {site.email}
                 </a>
                 <a
                   href={`tel:${site.phoneHref}`}
-                  className="block text-body tabular-nums text-paper/75 transition-colors duration-400 hover:text-blush"
+                  className="block text-body tabular-nums text-fg-muted transition-colors duration-400 hover:text-fg-muted"
                 >
                   {site.phone}
                 </a>
@@ -238,7 +238,7 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="eyebrow inline-flex items-center gap-2 text-paper/70 transition-colors duration-400 hover:text-blush"
+                        className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors duration-400 hover:text-fg-muted"
                       >
                         <Icon aria-hidden className="size-3.5" strokeWidth={1.5} />
                         {social.label}
@@ -248,7 +248,7 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
                 })}
               </ul>
 
-              <p className="eyebrow text-mauve-soft">
+              <p className="eyebrow text-fg-faint">
                 {site.location} · {site.timezone}
               </p>
             </motion.div>

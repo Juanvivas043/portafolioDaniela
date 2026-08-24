@@ -11,7 +11,7 @@ const BASE =
   'inline-flex items-center rounded-[2px] border px-3.5 py-2 eyebrow whitespace-nowrap transition-colors duration-400 ease-expo'
 
 const IDLE = 'hairline text-current'
-const ACTIVE = 'border-blush bg-blush text-ink'
+const ACTIVE = 'border-rule bg-blush text-ink'
 
 export type TagProps = {
   children: ReactNode
@@ -56,7 +56,7 @@ export function TagButton({
       className={cn(
         BASE,
         'cursor-pointer',
-        active ? ACTIVE : cn(IDLE, 'hover:border-blush/70'),
+        active ? ACTIVE : cn(IDLE, 'hover:border-rule'),
         className,
       )}
       {...rest}

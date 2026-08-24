@@ -94,16 +94,16 @@ export function Header() {
             <Link
               href="#inicio"
               className={cn(
-                'text-[1.375rem] leading-none whitespace-nowrap text-paper transition-opacity duration-500 ease-expo sm:text-[1.5rem]',
+                'text-[1.375rem] leading-none whitespace-nowrap text-fg transition-opacity duration-500 ease-expo sm:text-[1.5rem]',
                 open ? 'pointer-events-none opacity-0' : 'opacity-100',
               )}
             >
               {site.firstName}{' '}
-              <span className="script-accent text-rose">{site.lastName}</span>
+              <span className="script-accent text-accent">{site.lastName}</span>
             </Link>
 
             <span aria-hidden className="hairline hidden h-3.5 w-px border-l min-[1560px]:block" />
-            <span className="eyebrow hidden whitespace-nowrap text-mauve-soft min-[1560px]:block">
+            <span className="eyebrow hidden whitespace-nowrap text-fg-faint min-[1560px]:block">
               {site.role}
             </span>
           </div>
@@ -123,10 +123,10 @@ export function Header() {
               </ul>
             </nav>
 
-            <span className="eyebrow hidden items-center gap-2.5 whitespace-nowrap text-blush xl:inline-flex">
+            <span className="eyebrow hidden items-center gap-2.5 whitespace-nowrap text-fg-muted xl:inline-flex">
               <span
                 aria-hidden
-                className="size-1.5 shrink-0 rounded-full bg-rose animate-pulse-soft"
+                className="size-1.5 shrink-0 rounded-full bg-decor animate-pulse-soft"
               />
               {site.availability}
             </span>
@@ -143,7 +143,7 @@ export function Header() {
             // accesible es el «Cerrar» de dentro del dialogo. Dejarlo visible
             // solo duplicaba el control encima del panel, asi que se retira.
             className={cn(
-              'group relative -mr-1 flex size-11 cursor-pointer items-center justify-center text-paper transition-opacity duration-300 ease-expo lg:hidden',
+              'group relative -mr-1 flex size-11 cursor-pointer items-center justify-center text-fg transition-opacity duration-300 ease-expo lg:hidden',
               open && 'pointer-events-none opacity-0',
             )}
             tabIndex={open ? -1 : undefined}

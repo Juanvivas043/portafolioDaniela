@@ -19,8 +19,14 @@ export type MediaFrameProps = {
   parallax?: number
   /** Calidad de recodificacion de Next. Solo 75 (defecto) o 90. */
   quality?: 75 | 90
-  /** Opacidad 0-100 del lavado oscuro inferior, para leyendas legibles. */
+  /** Opacidad 0-100 del lavado inferior, para leyendas legibles. */
   overlay?: number
+  /**
+   * Vira la imagen hacia la paleta, de 0 a 100. Util para unificar material de
+   * origen dispar; sobre fotografia real conviene dejarlo a 0, porque lo que
+   * hace es sustituir el color original y se nota como un velo.
+   */
+  tint?: number
   children?: ReactNode
 }
 
@@ -40,6 +46,7 @@ export function MediaFrame({
   imgClassName,
   parallax,
   overlay = 0,
+  tint = 0,
   children,
 }: MediaFrameProps) {
   // Next exige que `placeholder="blur"` venga acompanado de `blurDataURL`:
@@ -62,11 +69,12 @@ export function MediaFrame({
   )
 
   const wash = clamp(overlay, 0, 100) / 100
+  const tintOpacity = clamp(tint, 0, 100) / 100
 
   return (
     <figure
       className={cn(
-        'relative isolate overflow-hidden bg-carbon',
+        'relative isolate overflow-hidden bg-surface-alt',
         aspect,
         className,
       )}
@@ -79,15 +87,18 @@ export function MediaFrame({
         </ParallaxFrame>
       )}
 
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-plum opacity-[0.16] mix-blend-color"
-      />
+      {tintOpacity > 0 ? (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-plum mix-blend-color"
+          style={{ opacity: tintOpacity }}
+        />
+      ) : null}
 
       {wash > 0 ? (
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/45 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-surface/50 to-transparent"
           style={{ opacity: wash }}
         />
       ) : null}

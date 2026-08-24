@@ -54,8 +54,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#060309',
-  colorScheme: 'dark',
+  themeColor: '#fff5f5',
+  colorScheme: 'light',
 }
 
 export default function RootLayout({
@@ -63,7 +63,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={fontVariables}>
-      <body className="bg-void text-paper min-h-dvh antialiased">
+      <body className="bg-surface text-fg min-h-dvh antialiased">
         {children}
         {/* Grano global. Va en una capa fija del tamano del viewport en lugar
             de sobre `<body>`: compositar un overlay de varios miles de pixeles

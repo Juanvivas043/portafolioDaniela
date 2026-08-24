@@ -17,6 +17,7 @@ export const services: readonly Service[] = [
     summary: 'Un plan editorial con criterio, no un calendario lleno por llenar.',
     description:
       'Empiezo auditando lo que la marca ya publicó y qué funcionó de verdad, no lo que se supone que debería funcionar. De ahí sale un mapa de temas, formatos y frecuencia realista para el equipo que va a ejecutarlo. Cada mes reviso métricas y ajusto el plan en lugar de repetirlo.',
+    href: '/en-construccion',
     deliverables: [
       'Auditoría de las últimas 90 publicaciones con lectura de qué sostuvo el alcance',
       'Calendario editorial trimestral por pilar de contenido y formato',
@@ -31,6 +32,7 @@ export const services: readonly Service[] = [
     summary: 'De la idea al máster entregado, con equipo chico y rodaje ordenado.',
     description:
       'Trabajo con equipos reducidos: yo dirijo, hay cámara y sonido, y a veces nada más. Llego al set con guion técnico y plan de rodaje cerrado, así que el día se va en grabar y no en decidir. Entrego el corte final con corrección de color, subtítulos quemados y los recortes verticales que pida el plan.',
+    href: '/en-construccion',
     deliverables: [
       'Guion técnico, plan de rodaje y lista de planos antes del set',
       'Dirección en set y supervisión de continuidad',
@@ -45,6 +47,7 @@ export const services: readonly Service[] = [
     summary: 'Publicaciones que sostienen una conversación, no que rellenan una grilla.',
     description:
       'Produzco y publico series recurrentes en lugar de piezas sueltas: un formato que la audiencia reconoce y espera. Escribo los copys, armo los cortes verticales y respondo comentarios la primera hora, que es cuando importa. Reviso los números semanalmente para saber qué formato retirar.',
+    href: '/en-construccion',
     deliverables: [
       'Series recurrentes de 8 a 12 piezas por mes, listas para publicar',
       'Copys, hashtags y texto en pantalla por pieza',
@@ -59,6 +62,7 @@ export const services: readonly Service[] = [
     summary: 'Textos que suenan a la marca hablando, no a un comunicado.',
     description:
       'Escribo guiones para video corto, textos de campaña y las piezas largas que sostienen una web. Antes de escribir hago entrevistas al equipo del cliente: la voz de una marca suele estar en cómo su gente explica el producto en voz alta. Entrego siempre dos versiones con criterio distinto para que la decisión sea real.',
+    href: '/en-construccion',
     deliverables: [
       'Guiones de video corto con marca de tiempo y notas de intención',
       'Manual de voz con reglas de sí y no, y ejemplos reparados',
@@ -73,6 +77,7 @@ export const services: readonly Service[] = [
     summary: 'El concepto que amarra la campaña y sobrevive a la ejecución.',
     description:
       'Tomo el brief de marketing y lo convierto en una idea que se puede rodar, escribir y pautar sin deformarse. Armo el universo visual y verbal, y luego acompaño a fotografía, edición y pauta para que lo que se publica se parezca a lo que se aprobó. Cuando hay varios proveedores, soy el punto donde el criterio no se diluye.',
+    href: '/en-construccion',
     deliverables: [
       'Concepto de campaña con territorio visual y verbal en un documento corto',
       'Tableros de referencia por pieza y por canal',

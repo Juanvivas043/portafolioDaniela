@@ -126,8 +126,9 @@ export function ParallaxFrame({
 export function ParallaxGlow({
   className,
   speed = 0.3,
-  color = 'var(--color-plum)',
+  color = 'var(--color-rose)',
   size = 40,
+  opacity = 0.28,
 }: {
   className?: string
   speed?: number
@@ -135,6 +136,12 @@ export function ParallaxGlow({
   color?: string
   /** Diametro en `rem`. */
   size?: number
+  /**
+   * Sobre fondo claro un halo saturado se lee como una mancha, no como
+   * profundidad: aqui hay que quedarse muy por debajo de lo que pedia el
+   * fondo negro original.
+   */
+  opacity?: number
 }) {
   return (
     <Parallax
@@ -143,11 +150,12 @@ export function ParallaxGlow({
       className={cn('pointer-events-none absolute -z-10', className)}
     >
       <div
-        className="animate-drift rounded-full blur-[90px] opacity-55"
+        className="animate-drift rounded-full blur-[110px]"
         style={{
           width: `${size}rem`,
           height: `${size}rem`,
           backgroundColor: color,
+          opacity,
         }}
       />
     </Parallax>

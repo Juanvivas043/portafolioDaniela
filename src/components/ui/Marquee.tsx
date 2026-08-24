@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 const DEFAULT_SEPARATOR = (
   <span
     aria-hidden
-    className="mx-6 inline-block size-1.5 shrink-0 rotate-45 bg-rose/70 md:mx-10"
+    className="mx-6 inline-block size-1.5 shrink-0 rotate-45 bg-decor/70 md:mx-10"
   />
 )
 

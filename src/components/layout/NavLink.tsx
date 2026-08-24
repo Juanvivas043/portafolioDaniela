@@ -52,7 +52,7 @@ export function NavLink({
         aria-current={active ? 'true' : undefined}
         className={cn(
           'group hairline flex items-baseline gap-5 border-t py-5 transition-colors duration-500 ease-expo sm:gap-7',
-          active ? 'text-blush' : 'text-paper/80 hover:text-blush',
+          active ? 'text-fg-muted' : 'text-fg-muted hover:text-fg-muted',
           className,
         )}
       >
@@ -61,7 +61,7 @@ export function NavLink({
             aria-hidden
             className={cn(
               'eyebrow w-7 shrink-0 tabular-nums transition-colors duration-500',
-              active ? 'text-rose' : 'text-mauve-soft',
+              active ? 'text-accent' : 'text-fg-faint',
             )}
           >
             {numeral}
@@ -76,7 +76,7 @@ export function NavLink({
         <span
           aria-hidden
           className={cn(
-            'ml-auto size-1.5 shrink-0 translate-y-[-0.35em] bg-rose transition-opacity duration-500',
+            'ml-auto size-1.5 shrink-0 translate-y-[-0.35em] bg-decor transition-opacity duration-500',
             active ? 'opacity-100' : 'opacity-0',
           )}
         />
@@ -93,12 +93,12 @@ export function NavLink({
         // 'whitespace-nowrap': con tracking amplio, una etiqueta de dos palabras
         // parte en dos lineas y descuadra la linea base de toda la navegacion.
         'group eyebrow relative inline-flex items-center gap-2 py-1 whitespace-nowrap transition-colors duration-500 ease-expo',
-        active ? 'text-blush' : 'text-paper/70 hover:text-blush',
+        active ? 'text-fg-muted' : 'text-fg-muted hover:text-fg-muted',
         className,
       )}
     >
       {numeral ? (
-        <span aria-hidden className="tabular-nums text-mauve-soft">
+        <span aria-hidden className="tabular-nums text-fg-faint">
           {numeral}
         </span>
       ) : null}

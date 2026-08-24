@@ -196,20 +196,20 @@ export function ContactForm({
         role="status"
         aria-live="polite"
       >
-        <p className="eyebrow flex items-center gap-2 text-rose">
+        <p className="eyebrow flex items-center gap-2 text-accent">
           <Check aria-hidden="true" strokeWidth={1.25} className="size-4" />
           Mensaje enviado
         </p>
         <p className="mt-5 text-h3 leading-tight">
           Gracias por escribirme. Ya tengo tu mensaje y{' '}
-          <span className="script-accent text-rose">te respondo</span> en menos
+          <span className="script-accent text-accent">te respondo</span> en menos
           de 48 horas.
         </p>
         <p className="mt-4 text-body text-current/70">
           Si es algo urgente, escríbeme directamente a{' '}
           <a
             href={`mailto:${site.email}`}
-            className="text-blush underline decoration-mauve underline-offset-4 transition-colors duration-300 hover:decoration-rose"
+            className="text-fg-muted underline decoration-mauve underline-offset-4 transition-colors duration-300 hover:decoration-rose"
           >
             {site.email}
           </a>
@@ -221,7 +221,7 @@ export function ContactForm({
             setStatus('idle')
             setFeedback('')
           }}
-          className="eyebrow mt-8 inline-flex items-center gap-1.5 text-current/55 transition-colors duration-300 hover:text-rose"
+          className="eyebrow mt-8 inline-flex cursor-pointer items-center gap-1.5 text-current/55 transition-colors duration-300 hover:text-accent"
         >
           Escribir otro mensaje
           <ArrowUpRight aria-hidden="true" strokeWidth={1.25} className="size-3.5" />
@@ -317,14 +317,14 @@ export function ContactForm({
             >
               {/* El desplegable nativo hereda los colores del sistema: las
                   opciones necesitan su propio fondo para no salir en blanco. */}
-              <option value="" disabled className="bg-carbon text-cream">
+              <option value="" disabled className="bg-surface-alt text-fg">
                 Elige un motivo
               </option>
               {SUBJECT_OPTIONS.map((option) => (
                 <option
                   key={option.value}
                   value={option.value}
-                  className="bg-carbon text-cream"
+                  className="bg-surface-alt text-fg"
                 >
                   {option.label}
                 </option>
@@ -399,7 +399,7 @@ export function ContactForm({
             O escríbeme a{' '}
             <a
               href={`mailto:${site.email}`}
-              className="text-current/70 underline decoration-mauve underline-offset-4 transition-colors duration-300 hover:text-rose"
+              className="text-current/70 underline decoration-mauve underline-offset-4 transition-colors duration-300 hover:text-accent"
             >
               {site.email}
             </a>
@@ -413,7 +413,7 @@ export function ContactForm({
           <p
             className={cn(
               'mt-5 text-[0.875rem] leading-snug',
-              status === 'error' ? 'text-rose' : 'text-current/60',
+              status === 'error' ? 'text-accent' : 'text-current/60',
             )}
           >
             {feedback}

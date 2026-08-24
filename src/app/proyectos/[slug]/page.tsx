@@ -96,15 +96,15 @@ function ProjectBar() {
         <div className="shell flex items-center justify-between gap-6 py-4">
           <Link
             href="/"
-            className="text-[1.375rem] leading-none whitespace-nowrap text-paper transition-opacity duration-500 ease-expo hover:opacity-70 sm:text-[1.5rem]"
+            className="text-[1.375rem] leading-none whitespace-nowrap text-fg transition-opacity duration-500 ease-expo hover:opacity-70 sm:text-[1.5rem]"
           >
-            {site.firstName} <span className="script-accent text-rose">{site.lastName}</span>
+            {site.firstName} <span className="script-accent text-accent">{site.lastName}</span>
           </Link>
 
           <nav aria-label="Navegación" className="flex items-center gap-6 sm:gap-9">
             <Link
               href="/#portfolio"
-              className="group eyebrow relative inline-flex items-center gap-2 py-1 text-paper/70 transition-colors duration-500 ease-expo hover:text-blush"
+              className="group eyebrow relative inline-flex items-center gap-2 py-1 text-fg-muted transition-colors duration-500 ease-expo hover:text-fg-muted"
             >
               <ArrowLeft
                 aria-hidden
@@ -115,7 +115,7 @@ function ProjectBar() {
             </Link>
             <Link
               href="/#contacto"
-              className="group eyebrow relative py-1 text-blush transition-colors duration-500 ease-expo hover:text-paper"
+              className="group eyebrow relative py-1 text-fg-muted transition-colors duration-500 ease-expo hover:text-fg"
             >
               Contacto
               <span
@@ -135,13 +135,13 @@ function ProjectFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="hairline relative isolate border-t bg-void text-paper">
+    <footer className="hairline relative isolate border-t bg-surface text-fg">
       <div className="shell flex flex-wrap items-end justify-between gap-x-12 gap-y-10 py-16">
         <div>
-          <p className="eyebrow text-mauve-soft">Hablemos</p>
+          <p className="eyebrow text-fg-faint">Hablemos</p>
           <a
             href={`mailto:${site.email}`}
-            className="group mt-4 inline-block max-w-full text-h3 leading-tight wrap-break-word text-blush transition-colors duration-500 ease-expo hover:text-paper"
+            className="group mt-4 inline-block max-w-full text-h3 leading-tight wrap-break-word text-fg-muted transition-colors duration-500 ease-expo hover:text-fg"
           >
             <span className="relative inline-block">
               {site.email}
@@ -162,7 +162,7 @@ function ProjectFooter() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="eyebrow inline-flex items-center gap-2 text-paper/70 transition-colors duration-400 ease-expo hover:text-blush"
+                  className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors duration-400 ease-expo hover:text-fg-muted"
                 >
                   <Icon aria-hidden className="size-3.5 shrink-0" strokeWidth={1.5} />
                   {social.label}
@@ -175,12 +175,12 @@ function ProjectFooter() {
 
       <div className="hairline border-t">
         <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-6">
-          <p className="eyebrow text-mauve-soft">
+          <p className="eyebrow text-fg-faint">
             © {year} {site.name}
           </p>
           <Link
             href="/"
-            className="group eyebrow relative inline-flex items-center gap-2 text-blush transition-colors duration-400 ease-expo hover:text-paper"
+            className="group eyebrow relative inline-flex items-center gap-2 text-fg-muted transition-colors duration-400 ease-expo hover:text-fg"
           >
             Volver al inicio
             <ArrowUpRight
@@ -216,11 +216,11 @@ function AdjacentLink({
     <Link
       href={`/proyectos/${project.slug}`}
       className={cn(
-        'group hairline flex flex-col gap-3 border-t py-8 transition-colors duration-500 ease-expo hover:text-blush sm:py-10',
+        'group hairline flex flex-col gap-3 border-t py-8 transition-colors duration-500 ease-expo hover:text-fg-muted sm:py-10',
         isNext ? 'sm:items-end sm:text-right' : 'sm:items-start',
       )}
     >
-      <span className="eyebrow inline-flex items-center gap-2.5 text-mauve-soft">
+      <span className="eyebrow inline-flex items-center gap-2.5 text-fg-faint">
         {isNext ? null : (
           <Arrow
             aria-hidden
@@ -238,10 +238,10 @@ function AdjacentLink({
         ) : null}
       </span>
 
-      <span className="text-h3 leading-tight text-paper transition-colors duration-500 ease-expo group-hover:text-blush">
+      <span className="text-h3 leading-tight text-fg transition-colors duration-500 ease-expo group-hover:text-fg-muted">
         {project.title}
       </span>
-      <span className="eyebrow text-blush/60">{project.client}</span>
+      <span className="eyebrow text-fg-faint">{project.client}</span>
     </Link>
   )
 }
@@ -300,15 +300,15 @@ export default async function ProjectPage({ params }: PageProps) {
               amount={0.1}
               className="flex flex-wrap items-center gap-x-5 gap-y-3"
             >
-              <span className="eyebrow tabular-nums text-rose">
+              <span className="eyebrow tabular-nums text-accent">
                 {toIndexLabel(index)}
               </span>
-              <span className="eyebrow text-blush/80">{categoryLabel[project.category]}</span>
-              <span aria-hidden className="hidden h-px w-16 bg-mauve/60 sm:block" />
-              <span className="eyebrow tabular-nums text-blush/80">{project.year}</span>
+              <span className="eyebrow text-fg-faint">{categoryLabel[project.category]}</span>
+              <span aria-hidden className="hidden h-px w-16 bg-rule sm:block" />
+              <span className="eyebrow tabular-nums text-fg-faint">{project.year}</span>
             </Reveal>
 
-            <h1 className="mt-6 max-w-[16ch] text-hero text-paper">
+            <h1 className="mt-6 max-w-[16ch] text-hero text-fg">
               <SplitText
                 as="span"
                 text={project.title}
@@ -323,7 +323,7 @@ export default async function ProjectPage({ params }: PageProps) {
               variant="up"
               delay={0.3}
               amount={0.1}
-              className="mt-6 max-w-[42ch] text-lead text-blush"
+              className="mt-6 max-w-[42ch] text-lead text-fg-muted"
             >
               {project.tagline}
             </Reveal>
@@ -332,10 +332,10 @@ export default async function ProjectPage({ params }: PageProps) {
 
         {/* Ficha tecnica: columna estrecha a la izquierda, texto largo a la
             derecha y aire deliberado entre ambas. */}
-        <section className="relative isolate bg-void py-section">
+        <section className="relative isolate bg-surface py-section">
           <span
             aria-hidden
-            className="eyebrow absolute top-40 left-3 hidden text-blush/40 [writing-mode:vertical-rl] xl:block"
+            className="eyebrow absolute top-40 left-3 hidden text-fg-faint [writing-mode:vertical-rl] xl:block"
           >
             {project.client} — {project.year}
           </span>
@@ -348,21 +348,21 @@ export default async function ProjectPage({ params }: PageProps) {
               className="flex flex-col gap-8 lg:col-span-3"
             >
               <StaggerItem as="li" variant="up">
-                <p className="eyebrow text-mauve-soft">Cliente</p>
-                <p className="mt-2 text-h3 leading-tight text-paper">{project.client}</p>
+                <p className="eyebrow text-fg-faint">Cliente</p>
+                <p className="mt-2 text-h3 leading-tight text-fg">{project.client}</p>
               </StaggerItem>
               <StaggerItem as="li" variant="up">
-                <p className="eyebrow text-mauve-soft">Año</p>
-                <p className="mt-2 text-h3 leading-tight tabular-nums text-paper">
+                <p className="eyebrow text-fg-faint">Año</p>
+                <p className="mt-2 text-h3 leading-tight tabular-nums text-fg">
                   {project.year}
                 </p>
               </StaggerItem>
               <StaggerItem as="li" variant="up">
-                <p className="eyebrow text-mauve-soft">Categoría</p>
-                <p className="mt-2 text-h3 leading-tight text-paper">{categoryLabel[project.category]}</p>
+                <p className="eyebrow text-fg-faint">Categoría</p>
+                <p className="mt-2 text-h3 leading-tight text-fg">{categoryLabel[project.category]}</p>
               </StaggerItem>
               <StaggerItem as="li" variant="up">
-                <p className="eyebrow text-mauve-soft">Rol</p>
+                <p className="eyebrow text-fg-faint">Rol</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {project.role.map((item) => (
                     <Tag key={item}>{item}</Tag>
@@ -372,7 +372,7 @@ export default async function ProjectPage({ params }: PageProps) {
             </Stagger>
 
             <div className="lg:col-span-7 lg:col-start-6">
-              <Reveal as="p" variant="fade" duration={0.7} className="eyebrow text-blush/70">
+              <Reveal as="p" variant="fade" duration={0.7} className="eyebrow text-fg-faint">
                 El proyecto
               </Reveal>
 
@@ -381,7 +381,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 variant="blur"
                 delay={0.1}
                 amount={0.15}
-                className="mt-8 max-w-[58ch] text-lead text-paper first-letter:float-left first-letter:mt-[0.12em] first-letter:mr-3 first-letter:text-[3.6rem] first-letter:leading-[0.72] first-letter:text-rose sm:first-letter:text-[4.75rem]"
+                className="mt-8 max-w-[58ch] text-lead text-fg first-letter:float-left first-letter:mt-[0.12em] first-letter:mr-3 first-letter:text-[3.6rem] first-letter:leading-[0.72] first-letter:text-accent sm:first-letter:text-[4.75rem]"
               >
                 {project.description}
               </Reveal>
@@ -399,7 +399,7 @@ export default async function ProjectPage({ params }: PageProps) {
         </section>
 
         {results.length > 0 ? (
-          <section className="relative isolate bg-carbon py-section">
+          <section className="relative isolate bg-surface-alt py-section">
             <div className="shell">
               <SectionHeading
                 eyebrow="Resultados"
@@ -428,10 +428,10 @@ export default async function ProjectPage({ params }: PageProps) {
                       i === 2 && 'lg:mt-28',
                     )}
                   >
-                    <p className="text-h1 leading-none tabular-nums text-blush">
+                    <p className="text-h1 leading-none tabular-nums text-fg-muted">
                       {result.value}
                     </p>
-                    <p className="mt-5 max-w-[24ch] text-body text-paper/70">
+                    <p className="mt-5 max-w-[24ch] text-body text-fg-muted">
                       {result.label}
                     </p>
                   </StaggerItem>
@@ -442,7 +442,7 @@ export default async function ProjectPage({ params }: PageProps) {
         ) : null}
 
         {/* Galeria: retrato desplazado a una columna y panoramica a sangre. */}
-        <section className="relative isolate bg-void py-section">
+        <section className="relative isolate bg-surface py-section">
           {first ? (
             <div className="shell grid gap-x-8 gap-y-10 lg:grid-cols-12">
               <Reveal
@@ -466,8 +466,8 @@ export default async function ProjectPage({ params }: PageProps) {
                 amount={0.3}
                 className="self-end lg:col-span-3 lg:col-start-9 lg:pb-6"
               >
-                <span aria-hidden className="block h-px w-16 bg-mauve/60" />
-                <p className="mt-5 max-w-[28ch] text-body text-paper/65">{first.alt}</p>
+                <span aria-hidden className="block h-px w-16 bg-rule" />
+                <p className="mt-5 max-w-[28ch] text-body text-fg-muted">{first.alt}</p>
               </Reveal>
             </div>
           ) : null}
@@ -494,14 +494,14 @@ export default async function ProjectPage({ params }: PageProps) {
             aria-hidden
             className="pointer-events-none mt-12 select-none overflow-hidden"
           >
-            <span className="block whitespace-nowrap px-gutter font-serif text-[clamp(4rem,15vw,12rem)] leading-none tracking-tight text-blush/[0.05] uppercase">
+            <span className="block whitespace-nowrap px-gutter font-serif text-[clamp(4rem,15vw,12rem)] leading-none tracking-tight text-fg-faint uppercase">
               {project.client}
             </span>
           </Parallax>
         </section>
 
         {/* Piezas contiguas. */}
-        <section className="relative isolate bg-void pb-section">
+        <section className="relative isolate bg-surface pb-section">
           <div className="shell">
             <SectionHeading
               eyebrow="Seguir mirando"
@@ -521,13 +521,13 @@ export default async function ProjectPage({ params }: PageProps) {
         </section>
 
         {/* Cierre calido, el mismo tono que la seccion de contacto de la home. */}
-        <section className="relative isolate bg-plum-deep py-section text-blush">
+        <section data-tone="plum" className="relative isolate bg-surface py-section text-fg-muted">
           <div className="shell grid gap-x-8 gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <Reveal as="p" variant="fade" duration={0.7} className="eyebrow text-blush/70">
+              <Reveal as="p" variant="fade" duration={0.7} className="eyebrow text-fg-faint">
                 ¿Y lo tuyo?
               </Reveal>
-              <h2 className="mt-6 max-w-[14ch] text-h1 text-paper">
+              <h2 className="mt-6 max-w-[14ch] text-h1 text-fg">
                 <SplitText
                   as="span"
                   text="Cuéntame qué quieres contar"

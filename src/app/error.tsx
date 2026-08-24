@@ -23,27 +23,27 @@ export default function Error({
   }, [error])
 
   return (
-    <main className="relative isolate flex min-h-dvh flex-col justify-between overflow-x-clip bg-void text-paper">
+    <main className="relative isolate flex min-h-dvh flex-col justify-between overflow-x-clip bg-surface text-fg">
       <div className="shell flex items-center justify-between gap-6 py-6">
         <Link
           href="/"
-          className="text-[1.375rem] leading-none whitespace-nowrap text-paper transition-opacity duration-500 ease-expo hover:opacity-70 sm:text-[1.5rem]"
+          className="text-[1.375rem] leading-none whitespace-nowrap text-fg transition-opacity duration-500 ease-expo hover:opacity-70 sm:text-[1.5rem]"
         >
-          {site.firstName} <span className="script-accent text-rose">{site.lastName}</span>
+          {site.firstName} <span className="script-accent text-accent">{site.lastName}</span>
         </Link>
-        <span className="eyebrow text-mauve-soft">Error inesperado</span>
+        <span className="eyebrow text-fg-faint">Error inesperado</span>
       </div>
 
       <span
         aria-hidden
-        className="pointer-events-none absolute -left-[0.04em] bottom-[10%] -z-10 block leading-[0.72] font-serif text-[clamp(9rem,34vw,24rem)] tracking-tight text-blush/[0.06] select-none uppercase"
+        className="pointer-events-none absolute -left-[0.04em] bottom-[10%] -z-10 block leading-[0.72] font-serif text-[clamp(9rem,34vw,24rem)] tracking-tight text-fg-faint select-none uppercase"
       >
         Ups
       </span>
 
       <div className="shell grid grow content-center gap-x-8 gap-y-10 py-20 lg:grid-cols-12">
         <div className="lg:col-span-7 lg:col-start-3">
-          <Reveal as="p" variant="fade" duration={0.7} className="eyebrow text-blush/70">
+          <Reveal as="p" variant="fade" duration={0.7} className="eyebrow text-fg-faint">
             Algo se rompió por aquí
           </Reveal>
 
@@ -61,7 +61,7 @@ export default function Error({
             as="p"
             variant="up"
             delay={0.26}
-            className="mt-8 max-w-[46ch] text-lead text-paper/70"
+            className="mt-8 max-w-[46ch] text-lead text-fg-muted"
           >
             La página no pudo cargarse. Puedes intentarlo otra vez; si vuelve a
             fallar, escríbeme y lo reviso.
@@ -79,8 +79,8 @@ export default function Error({
           </Reveal>
 
           {error.digest ? (
-            <p className="eyebrow mt-10 text-mauve-soft">
-              Referencia <span className="tabular-nums text-blush/70">{error.digest}</span>
+            <p className="eyebrow mt-10 text-fg-faint">
+              Referencia <span className="tabular-nums text-fg-faint">{error.digest}</span>
             </p>
           ) : null}
         </div>
@@ -88,10 +88,10 @@ export default function Error({
 
       <div className="hairline border-t">
         <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6">
-          <p className="eyebrow text-mauve-soft">{site.role}</p>
+          <p className="eyebrow text-fg-faint">{site.role}</p>
           <a
             href={`mailto:${site.email}`}
-            className="eyebrow text-blush transition-colors duration-400 ease-expo hover:text-paper"
+            className="eyebrow text-fg-muted transition-colors duration-400 ease-expo hover:text-fg"
           >
             {site.email}
           </a>

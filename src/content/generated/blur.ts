@@ -10,6 +10,11 @@
  * basta con volver a ejecutar `npm run media`.
  */
 export const blurMap: Record<string, string> = {
+  '/images/categorias/audiovisual-cover.webp': 'data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAAAQAgCdASoQAAwABUB8JYwCw7EPAURgDMVQAP7o3ShzJb7PEIEAAA==',
+  '/images/categorias/branding-cover.webp': 'data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoQAAwABUB8JYwCdAEO/aaQAP7p80t4T8DZ+Y0AAAA=',
+  '/images/categorias/campana-cover.webp': 'data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAwABUB8JZACdAEO+UX2zAAA/tDpO0szR1AahN+CZpqq/2AAAA==',
+  '/images/categorias/copywriting-cover.webp': 'data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADQAQCdASoQAAwABUB8JYwAAudQL3iAAAD+6fRyafD6NT/9lA4AAA==',
+  '/images/categorias/social-media-cover.webp': 'data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoQAAwABUB8JYgCdAEOoQFgAP7c0rGEc6Ib+Wi87AeA+APzqa6s+wkgAAA=',
   '/images/og.webp': 'data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQAAgABUB8JYgCdAEOunwQAP7Q6RGEAdoS+aLpFGOlqBWAAAA=',
   '/images/portrait-hero.webp': 'data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoQABQAPzmGuVOvKSWisAgB4CcJaQDE2BujykNRZigpnYAA/lQHqxHjNALA0mQ/I37X9wvDv0f6Qb/aJ4Wq5N9Ss6Iv3UAA',
   '/images/portrait-principal.webp': 'data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABQAwCdASoQABUAPzmGuVOvKSWisAgB4CcJYgAAKpoPu+lKQAD+qZUL6y+rux8dLqzKC6J+2Tv7q4FxPOmgbvewAAA=',
