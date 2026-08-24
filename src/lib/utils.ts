@@ -2,13 +2,46 @@ import { clsx, type ClassValue } from 'clsx'
 import { extendTailwindMerge } from 'tailwind-merge'
 
 /**
- * `tailwind-merge` no conoce las utilidades propias declaradas con `@utility`
- * en `globals.css`, ni la escala tipografica personalizada. Sin esto, pasar
- * `className="text-h2"` a un componente cuyo default es `text-h1` produciria
- * ambas clases y ganaria la que Tailwind emita mas tarde, no la del consumidor.
+ * `tailwind-merge` solo sabe deshacer un conflicto entre dos clases si conoce
+ * las DOS. Nuestras escalas propias (`--spacing-section`, `--color-fg`,
+ * `--text-h1`...) le son ajenas, asi que sin declararlas aqui trata
+ * `py-section` como una clase desconocida, no la ve chocar con el `py-0` que
+ * pasa el consumidor, y emite las dos: gana la que Tailwind imprima mas tarde.
+ *
+ * Eso no da error en ninguna parte, solo estilos que no obedecen. Paso ya una
+ * vez: el hero pedia `py-0` y acababa sumando el `py-section` de `Section`,
+ * con 214px de aire muerto sobre el titular en movil.
  */
 const twMerge = extendTailwindMerge({
   extend: {
+    theme: {
+      spacing: ['gutter', 'section'],
+      ease: ['expo', 'quart', 'back'],
+      animate: ['marquee', 'marquee-reverse', 'drift', 'pulse-soft'],
+      color: [
+        // Roles semanticos (ver los bloques `[data-tone]` de globals.css)
+        'surface',
+        'surface-alt',
+        'fg',
+        'fg-muted',
+        'fg-faint',
+        'accent',
+        'decor',
+        'rule',
+        // Paleta cruda
+        'ink',
+        'paper',
+        'plum',
+        'plum-deep',
+        'mauve',
+        'mauve-soft',
+        'rose',
+        'blush',
+        'void',
+        'carbon',
+        'cream',
+      ],
+    },
     classGroups: {
       'font-size': [
         { text: ['display', 'hero', 'h1', 'h2', 'h3', 'lead', 'body', 'label'] },
