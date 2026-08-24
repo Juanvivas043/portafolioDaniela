@@ -6,7 +6,6 @@ import { useEffect, useRef } from 'react'
 import { NavLink } from '@/components/layout/NavLink'
 import { navItems } from '@/content/navigation'
 import { site } from '@/content/site'
-import { socials } from '@/content/socials'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
@@ -136,32 +135,21 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
           {...panelMotion}
           className="hairline fixed top-0 right-0 z-80 flex h-dvh w-[84%] max-w-104 flex-col overflow-x-clip overflow-y-auto border-l bg-surface-alt lg:hidden"
         >
-          {/* Firma en script recortada por el borde: da profundidad al panel
-              sin competir con los enlaces. */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -right-6 -bottom-8 z-0 font-script text-[9rem] leading-none text-plum/50 select-none"
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar el menú de navegación"
+            className="group absolute top-5 right-4 z-20 flex size-11 cursor-pointer items-center justify-center text-fg sm:top-6"
           >
-            {site.firstName}
-          </span>
+            <span aria-hidden className="relative block h-4 w-7">
+              <span className="absolute top-1/2 left-0 h-px w-full origin-center rotate-45 bg-current transition-transform duration-500 ease-expo group-hover:rotate-[225deg]" />
+              <span className="absolute top-1/2 left-0 h-px w-full origin-center -rotate-45 bg-current transition-transform duration-500 ease-expo group-hover:rotate-[-225deg]" />
+            </span>
+          </button>
 
           <div className="relative z-10 flex min-h-full flex-col px-7 pt-28 pb-10 sm:px-9">
-            {/* Sin `border-b`: el primer enlace de la navegacion ya trae su
-                propio `border-t`, y las dos reglas separadas por el `mt-10`
-                dibujaban una franja vacia entre el rotulo y «Inicio». */}
-            <div className="flex items-baseline justify-between pb-4">
+            <div className="pb-4">
               <span className="eyebrow text-fg-faint">{site.role}</span>
-              <button
-                type="button"
-                onClick={onClose}
-                className="group eyebrow relative cursor-pointer text-fg-muted"
-              >
-                Cerrar
-                <span
-                  aria-hidden
-                  className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-100 bg-current transition-transform duration-500 ease-expo group-hover:origin-left group-hover:scale-x-0"
-                />
-              </button>
             </div>
 
             <motion.nav
@@ -228,25 +216,6 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
                   {site.phone}
                 </a>
               </div>
-
-              <ul className="flex flex-wrap gap-x-5 gap-y-3">
-                {socials.map((social) => {
-                  const Icon = social.icon
-                  return (
-                    <li key={social.label}>
-                      <a
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors duration-400 hover:text-fg-muted"
-                      >
-                        <Icon aria-hidden className="size-3.5" strokeWidth={1.5} />
-                        {social.label}
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
 
               <p className="eyebrow text-fg-faint">
                 {site.location} · {site.timezone}

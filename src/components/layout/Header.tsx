@@ -83,7 +83,7 @@ export function Header() {
         <div
           className={cn(
             'shell flex items-center justify-between gap-6 transition-[padding] duration-500 ease-expo',
-            solid ? 'py-4' : 'py-6 md:py-8',
+            solid ? 'py-3.5 sm:py-4' : 'py-5 sm:py-6 md:py-8',
           )}
         >
           {/* `shrink-0`: el reset global aplica `min-width: 0` a todo, asi que
@@ -94,7 +94,7 @@ export function Header() {
             <Link
               href="#inicio"
               className={cn(
-                'text-[1.375rem] leading-none whitespace-nowrap text-fg transition-opacity duration-500 ease-expo sm:text-[1.5rem]',
+                'text-[1.3125rem] leading-[1.15] whitespace-nowrap text-fg transition-opacity duration-500 ease-expo sm:text-[1.5rem]',
                 open ? 'pointer-events-none opacity-0' : 'opacity-100',
               )}
             >
