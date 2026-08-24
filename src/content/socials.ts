@@ -12,7 +12,7 @@
  * representa con un icono generico coherente con lo que se publica en ella.
  * El nombre va siempre en `label`.
  */
-import { Briefcase, Camera, MessageCircle, Music2, Palette } from 'lucide-react'
+import { Briefcase, Camera, MessageCircle, Music2 } from 'lucide-react'
 
 import type { SocialLink } from '@/types'
 
@@ -21,5 +21,4 @@ export const socials: readonly SocialLink[] = [
   { label: 'TikTok', handle: '@daniela.crea', icon: Music2 },
   { label: 'Facebook', handle: 'Daniela Jiménez', icon: MessageCircle },
   { label: 'LinkedIn', handle: 'in/danielajimenez', icon: Briefcase },
-  { label: 'Behance', handle: 'danielajimenez', icon: Palette },
 ] as const
