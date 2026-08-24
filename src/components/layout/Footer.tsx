@@ -120,13 +120,17 @@ export function Footer() {
       </div>
 
       <div className="hairline border-t">
-        <div className="shell flex items-center justify-between gap-x-8 gap-y-3 py-6">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-            <p className="eyebrow text-fg-faint">
-              © {year} {site.name}
-            </p>
-            <p className="eyebrow text-fg-faint">Desarrollado por JuanDev</p>
-          </div>
+        {/* Tres columnas iguales para que el copyright quede centrado respecto
+            a la pagina y no respecto al hueco que dejen sus vecinos. Por debajo
+            de `sm` se apila: en un movil no caben tres bloques en una linea. */}
+        <div className="shell flex flex-col items-center gap-3 py-6 sm:grid sm:grid-cols-3 sm:items-center sm:gap-x-8">
+          <p className="eyebrow text-fg-faint sm:justify-self-start">
+            Desarrollado por JuanDev
+          </p>
+
+          <p className="eyebrow text-fg-faint sm:justify-self-center">
+            © {year} {site.name}
+          </p>
 
           {/* El monograma sustituye al «Volver arriba». Apunta a la raiz y no a
               un ancla: `#inicio` solo existe en la home, asi que desde
@@ -134,7 +138,7 @@ export function Footer() {
           <Link
             href="/"
             aria-label={`Ir al inicio — ${site.name}`}
-            className="group grid size-11 shrink-0 cursor-pointer place-items-center text-fg-muted transition-colors duration-400 ease-expo hover:text-fg"
+            className="group grid size-11 shrink-0 cursor-pointer place-items-center text-fg-muted transition-colors duration-400 ease-expo hover:text-fg sm:justify-self-end"
           >
             <Monograma className="size-7 transition-transform duration-500 ease-expo group-hover:-translate-y-0.5" />
           </Link>
