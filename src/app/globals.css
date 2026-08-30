@@ -47,31 +47,48 @@
   --font-serif: var(--font-serif-next), Georgia, 'Times New Roman', serif;
   --font-script: var(--font-script-next), cursive;
 
-  /* Escala fluida. Cada paso interpola entre movil y escritorio. */
+  /* Escala fluida. Cada paso interpola entre movil y escritorio, y lleva su
+     propio PESO: quien escribe `text-h2` recibe tamano, interlineado, tracking
+     y peso de una vez, y no puede pedir medio titular.
+
+     El peso baja segun sube el tamano, al reves de lo que parece intuitivo.
+     Cormorant es una serif de alto contraste: a 12rem el trazo ya pesa solo, y
+     subirlo la vuelve tosca. Donde se perdia la jerarquia era en los tamanos
+     intermedios, que iban a 400 mientras el cuerpo iba a 500 — es decir, los
+     titulos pesaban MENOS que el texto. */
   --text-display: clamp(3.25rem, 13vw, 12rem);
   --text-display--line-height: 0.86;
   --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 500;
 
   --text-hero: clamp(2.75rem, 9.5vw, 8.5rem);
   --text-hero--line-height: 0.9;
   --text-hero--letter-spacing: -0.025em;
+  --text-hero--font-weight: 500;
 
   --text-h1: clamp(2.5rem, 6.5vw, 5.25rem);
   --text-h1--line-height: 0.95;
   --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 600;
 
   --text-h2: clamp(2rem, 4.5vw, 3.5rem);
   --text-h2--line-height: 1.02;
   --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 600;
 
   --text-h3: clamp(1.5rem, 2.4vw, 2.125rem);
   --text-h3--line-height: 1.12;
+  --text-h3--font-weight: 700;
 
+  /* La entradilla acompana al titular, no manda: se queda en peso de cuerpo y
+     se distingue por tamano. */
   --text-lead: clamp(1.1875rem, 1.7vw, 1.5rem);
   --text-lead--line-height: 1.55;
+  --text-lead--font-weight: 500;
 
   --text-body: clamp(1.0625rem, 1.05vw, 1.1875rem);
   --text-body--line-height: 1.7;
+  --text-body--font-weight: 500;
 
   --text-label: 0.6875rem;
   --text-label--line-height: 1.2;
@@ -207,7 +224,9 @@
   h4,
   h5,
   h6 {
-    font-weight: 400;
+    /* Suelo para los titulares que no llevan clase de la escala. Los que si la
+       llevan la sobreescriben, porque una utilidad gana a la capa base. */
+    font-weight: 600;
     text-wrap: balance;
   }
 
@@ -281,6 +300,9 @@
 /** Palabra en script dentro de un titular serif. Corrige el desajuste optico. */
 @utility script-accent {
   font-family: var(--font-script);
+  /* Ephesis solo existe en un peso: heredar el 600 del titular obligaria al
+     navegador a engordarla sinteticamente, y una caligrafica falsificada se
+     emborrona. */
   font-weight: 400;
   letter-spacing: 0.01em;
   /* Los scripts caligraficos tienen x-height baja: suben de tamano y bajan de linea. */
