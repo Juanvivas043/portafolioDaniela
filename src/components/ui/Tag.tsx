@@ -11,7 +11,7 @@ const BASE =
   'inline-flex items-center rounded-[2px] border px-3.5 py-2 eyebrow whitespace-nowrap transition-colors duration-400 ease-expo'
 
 const IDLE = 'hairline text-current'
-const ACTIVE = 'border-rule bg-blush text-fg'
+const ACTIVE = 'border-rule bg-accent text-surface'
 
 export type TagProps = {
   children: ReactNode

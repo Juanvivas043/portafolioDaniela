@@ -208,7 +208,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
           aria-hidden
           className={cn(
             'absolute inset-0 -z-10 transition-colors duration-500 ease-expo',
-            isOpen ? 'bg-blush/30' : 'bg-transparent group-hover:bg-blush/25',
+            isOpen ? 'bg-hover/25' : 'bg-transparent group-hover:bg-hover/20',
           )}
         />
 
@@ -222,7 +222,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
               className="block h-56 w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 mix-blend-multiply blur-2xl transition-opacity duration-500 ease-expo group-hover:opacity-60"
               style={{
                 backgroundImage:
-                  'radial-gradient(circle, var(--color-blush) 0%, var(--color-blush) 48%, transparent 72%)',
+                  'radial-gradient(circle, var(--color-hover) 0%, var(--color-hover) 48%, transparent 72%)',
               }}
             />
           </motion.span>
@@ -243,7 +243,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
               className={cn(
                 'grid h-9 w-9 shrink-0 place-items-center border transition duration-500 ease-expo',
                 isOpen
-                  ? 'border-transparent bg-wine text-blush'
+                  ? 'border-transparent bg-accent text-surface'
                   : 'hairline text-wine opacity-45 group-hover:border-rule group-hover:opacity-100',
               )}
             >

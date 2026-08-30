@@ -32,9 +32,9 @@ const SIZE: Record<ButtonSize, string> = {
  * el unico color que contrasta con los dos.
  */
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-surface hover:text-wine',
-  outline: 'border border-accent bg-transparent text-accent hover:text-wine',
-  ghost: 'px-0 text-fg-muted hover:text-accent',
+  primary: 'bg-accent text-surface',
+  outline: 'border border-accent bg-transparent text-accent hover:text-surface',
+  ghost: 'px-0 text-fg-muted hover:text-fg',
 }
 
 function styles(variant: ButtonVariant, size: ButtonSize, className?: string) {

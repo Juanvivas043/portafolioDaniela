@@ -187,7 +187,7 @@ export function Hero() {
             <span className="eyebrow">Desplaza</span>
             <span
               aria-hidden
-              className="relative h-10 w-px overflow-hidden bg-blush/25"
+              className="relative h-10 w-px overflow-hidden bg-rule"
             >
               <span className="animate-pulse-soft absolute inset-x-0 top-0 h-4 bg-decor" />
             </span>

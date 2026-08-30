@@ -27,11 +27,11 @@ const twMerge = extendTailwindMerge({
         'fg-faint',
         'accent',
         'decor',
+        'hover',
         'rule',
         // Paleta cruda
         'ivory',
         'wine',
-        'blush',
       ],
     },
     classGroups: {

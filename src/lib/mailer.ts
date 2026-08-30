@@ -22,7 +22,7 @@ const COLOR = {
   plum: '#50051e',
   mauve: '#7a2c3c',
   rose: '#e8c9c0',
-  blush: '#f0dcd4',
+  blush: '#c5a68d',
   cream: '#e6d4ac',
   paper: '#ffffff',
 } as const

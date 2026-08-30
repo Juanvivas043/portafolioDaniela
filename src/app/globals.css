@@ -10,7 +10,7 @@
   /* --- Paleta -------------------------------------------------------------- */
   --color-ivory: #e6d4ac; /* crema calido: fondo del sitio */
   --color-wine: #50051e; /* vinotinto: texto y bloques oscuros */
-  --color-blush: #e8c9c0; /* rosa palo: el color de la interaccion */
+
 
   /* --- Roles semanticos -----------------------------------------------------
      El sitio es claro. Cada seccion declara un TONO (ver `Section.tsx`) y el
@@ -24,7 +24,7 @@
        wine 88%    ->  8.2:1
        wine 70%    ->  5.2:1   (minimo para texto pequeno)
        wine 62%    ->  4.2:1   (marcas: minimo grafico 3:1)
-       blush       ->  1.1:1   (ni texto ni marca: solo relleno de hover)
+       wine 72%    ->  5.5:1   (relleno del hover, con crema encima)
      -------------------------------------------------------------------------- */
   --color-surface: var(--color-ivory);
   /* Crema apenas ensombrecido. Sustituye al blanco puro, que era un cuarto
@@ -38,10 +38,10 @@
      puede ser el rosa palo (1.2:1, invisible); es un vino aclarado que llega a
      ~4:1, suficiente para un indicador grafico. */
   --color-decor: color-mix(in oklab, var(--color-wine) 62%, var(--color-ivory));
-  /* Relleno que entra al pasar el raton. Sobre crema es el rosa palo; sobre
-     el vino tiene que ser el crema, porque el rosa sobre vino apenas cambia.
-     Es un ROL y no un color fijo justamente por eso. */
-  --color-hover: var(--color-blush);
+  /* Relleno que entra al pasar el raton: vino ACLARADO, no otro color. Sobre
+     crema el reposo ya es vino pleno, asi que el hover tiene que separarse por
+     claridad; con el crema encima da 5.5:1. */
+  --color-hover: color-mix(in oklab, var(--color-wine) 72%, var(--color-ivory));
   --color-rule: color-mix(in oklab, var(--color-wine) 26%, transparent);
 
   /* --- Tipografia ---------------------------------------------------------- */
@@ -160,15 +160,6 @@
   --color-surface: var(--color-ivory);
 }
 
-/* Rosa palo a seccion entera. El vino encima da 9.7:1, asi que aqui el texto
-   puede ir a plena intensidad sin ajustes. */
-[data-tone='blush'] {
-  --color-surface: var(--color-blush);
-  --color-surface-alt: color-mix(in oklab, var(--color-blush) 92%, var(--color-ivory));
-  --color-fg-faint: color-mix(in oklab, var(--color-wine) 70%, var(--color-blush));
-  --color-rule: color-mix(in oklab, var(--color-wine) 30%, transparent);
-}
-
 /* Vinotinto a seccion entera: la banda marquee y el pie. Es el contrapeso
    oscuro del sitio, y sigue siendo el mismo unico vino. */
 [data-tone='wine'] {
@@ -178,9 +169,9 @@
   --color-fg-muted: color-mix(in oklab, var(--color-ivory) 90%, var(--color-wine));
   /* 72% de crema sobre el vino mantiene el minimo de 4.5:1 en texto pequeno. */
   --color-fg-faint: color-mix(in oklab, var(--color-ivory) 72%, var(--color-wine));
-  --color-accent: var(--color-blush);
-  --color-decor: var(--color-blush);
-  --color-hover: var(--color-ivory);
+  --color-accent: color-mix(in oklab, var(--color-wine) 30%, var(--color-ivory));
+  --color-decor: color-mix(in oklab, var(--color-wine) 30%, var(--color-ivory));
+  --color-hover: color-mix(in oklab, var(--color-wine) 15%, var(--color-ivory));
   --color-rule: color-mix(in oklab, var(--color-ivory) 26%, transparent);
 }
 
@@ -239,8 +230,8 @@
   }
 
   ::selection {
-    background-color: var(--color-blush);
-    color: var(--color-wine);
+    background-color: var(--color-wine);
+    color: var(--color-ivory);
   }
 
   /* Los titulares respiran mejor en ciruela que en negro puro sobre crema. */
