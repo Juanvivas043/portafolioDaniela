@@ -25,17 +25,18 @@ const PROJECTS = path.join(IMAGES, 'proyectos')
 /* -------------------------------------------------------------------------- */
 
 const C = {
-  // Tres colores y nada mas. Los intermedios son mezclas de vino y crema, es
-  // decir el mismo color a distinta claridad, no colores nuevos.
-  paper: '#f7f2ea',
-  plum: '#50051e',
-  mauve: '#7a2c3c',
-  rose: '#e8c9c0',
-  blush: '#f0dcd4',
-  void: '#3a0416',
-  carbon: '#50051e',
+  // Toda la rampa vive dentro del vino, de mas profundo a mas abierto. El crema
+  // y el rosa palo entran solo como reflejo y como trazo, nunca como masa: si
+  // dominan, la imagen deja de leerse como vinotinto.
+  paper: '#f7f2ea', // crema, solo trazo
+  blush: '#e8c9c0', // rosa palo, solo reflejo
+  void: '#26030e', // vino casi negro
+  carbon: '#340414',
   plumDeep: '#43041a',
-  mauveSoft: '#a4525c',
+  plum: '#50051e', // el vino de marca
+  mauve: '#63182c',
+  mauveSoft: '#7a2c3c',
+  rose: '#93404f', // el vino mas abierto
 }
 
 /**
@@ -48,13 +49,13 @@ const C = {
 const RAMPS = [
   { tone: 'oscuro', mid: 0.62, stops: [C.void, C.carbon, C.plum] },
   { tone: 'oscuro', mid: 0.55, stops: [C.void, C.plumDeep, C.mauve] },
-  { tone: 'oscuro', mid: 0.7, stops: [C.carbon, C.plumDeep, C.rose] },
-  { tone: 'medio', mid: 0.45, stops: [C.plumDeep, C.plum, C.mauve] },
-  { tone: 'medio', mid: 0.5, stops: [C.void, C.plum, C.rose] },
-  { tone: 'medio', mid: 0.4, stops: [C.plum, C.mauve, C.mauveSoft] },
-  { tone: 'claro', mid: 0.38, stops: [C.mauve, C.mauveSoft, C.rose] },
-  { tone: 'claro', mid: 0.34, stops: [C.mauveSoft, C.rose, C.blush] },
-  { tone: 'claro', mid: 0.42, stops: [C.plum, C.rose, C.blush] },
+  { tone: 'oscuro', mid: 0.7, stops: [C.carbon, C.plum, C.mauveSoft] },
+  { tone: 'oscuro', mid: 0.48, stops: [C.void, C.plumDeep, C.plum] },
+  { tone: 'medio', mid: 0.45, stops: [C.plumDeep, C.plum, C.mauveSoft] },
+  { tone: 'medio', mid: 0.5, stops: [C.carbon, C.plum, C.rose] },
+  { tone: 'medio', mid: 0.4, stops: [C.plum, C.mauve, C.rose] },
+  { tone: 'medio', mid: 0.38, stops: [C.plumDeep, C.mauveSoft, C.rose] },
+  { tone: 'medio', mid: 0.42, stops: [C.carbon, C.mauve, C.mauveSoft] },
 ]
 
 const SERIF = "Georgia, 'Times New Roman', 'Liberation Serif', serif"
@@ -244,13 +245,14 @@ function compose({ w, h, kind, label, tag, seedKey }) {
 
   /* Cada tono necesita su propio tratamiento de halo, vineta y trazo, o el
      ajuste que salva a las rampas oscuras arrasa a las claras. */
-  const light = ramp.tone === 'claro'
+  /* Ya no hay rampas claras: todas son vino, asi que el halo y el trazo van
+     siempre en los tonos abiertos, que es lo unico que se lee encima. */
   const dark = ramp.tone === 'oscuro'
-  const glowColor = light ? C.plum : C.blush
-  const glowAlpha = dark ? 0.3 : light ? 0.16 : 0.22
-  const vignetteAlpha = light ? 0.6 : dark ? 0.32 : 0.46
-  const strokeColor = light ? pick(rand, [C.plum, C.paper]) : pick(rand, [C.blush, C.paper, C.rose])
-  const strokeK = light ? 0.72 : dark ? 1.35 : 1
+  const glowColor = C.blush
+  const glowAlpha = dark ? 0.26 : 0.2
+  const vignetteAlpha = dark ? 0.34 : 0.44
+  const strokeColor = pick(rand, [C.blush, C.paper])
+  const strokeK = dark ? 1.35 : 1.1
 
   const glowCx = round(between(rand, 0.15, 0.85) * 100)
   const glowCy = round(between(rand, 0.15, 0.85) * 100)
@@ -261,7 +263,8 @@ function compose({ w, h, kind, label, tag, seedKey }) {
     `<rect width="${w}" height="${h}" fill="url(#glow)"/>`,
   ]
 
-  if (kind === 'portrait') layers.push(figure(w, h, rand, light))
+  // Sin rampas claras, la silueta se dibuja siempre en los tonos abiertos.
+  if (kind === 'portrait') layers.push(figure(w, h, rand, false))
   layers.push(geometry(variant, w, h, rand, strokeColor, strokeK))
 
   /* Bandas de oscurecimiento: garantizan contraste del texto sobre cualquier
