@@ -28,7 +28,7 @@ const C = {
   // Toda la rampa vive dentro del vino, de mas profundo a mas abierto. El crema
   // y el rosa palo entran solo como reflejo y como trazo, nunca como masa: si
   // dominan, la imagen deja de leerse como vinotinto.
-  paper: '#efe2c8', // crema, solo trazo
+  paper: '#e6d4ac', // crema, solo trazo
   blush: '#e8c9c0', // rosa palo, solo reflejo
   void: '#26030e', // vino casi negro
   carbon: '#340414',

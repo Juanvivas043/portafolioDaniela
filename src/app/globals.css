@@ -3,17 +3,12 @@
 /* ===========================================================================
    TOKENS DE DISENO
    ---------------------------------------------------------------------------
-   Crema calido (warm ivory) y vinotinto. Los tres tonos de vino son la misma
-   familia a distinta luminosidad, para poder construir profundidad sin salirse
-   de marca.
+   Crema calido, vinotinto y rosa palo. Nada mas: la jerarquia se construye
+   mezclando los dos primeros, no anadiendo colores.
    =========================================================================== */
 @theme {
-  /* --- Paleta --------------------------------------------------------------
-     Crema calido e vinotinto. Los tres tonos de vino son la misma familia a
-     distinta luminosidad; `wine` sale de oscurecer el cherry de referencia
-     (#670626) porque a ese nivel el titular sobre crema pesaba poco.
-     -------------------------------------------------------------------------- */
-  --color-ivory: #efe2c8; /* crema calido: fondo del sitio */
+  /* --- Paleta -------------------------------------------------------------- */
+  --color-ivory: #e6d4ac; /* crema calido: fondo del sitio */
   --color-wine: #50051e; /* vinotinto: texto y bloques oscuros */
   --color-blush: #e8c9c0; /* rosa palo: el color de la interaccion */
 
@@ -25,11 +20,11 @@
 
      La jerarquia de texto NO usa colores nuevos: son mezclas del vino con el
      crema, es decir el mismo color a distinta claridad. Sobre `ivory`:
-       wine        -> 11.9:1
-       wine 88%    ->  9.2:1
-       wine 70%    ->  5.6:1   (minimo para texto pequeno)
-       wine 62%    ->  4.4:1   (marcas: minimo grafico 3:1)
-       blush       ->  1.2:1   (ni texto ni marca: solo relleno de hover)
+       wine        -> 10.4:1
+       wine 88%    ->  8.2:1
+       wine 70%    ->  5.2:1   (minimo para texto pequeno)
+       wine 62%    ->  4.2:1   (marcas: minimo grafico 3:1)
+       blush       ->  1.1:1   (ni texto ni marca: solo relleno de hover)
      -------------------------------------------------------------------------- */
   --color-surface: var(--color-ivory);
   /* Crema apenas ensombrecido. Sustituye al blanco puro, que era un cuarto
