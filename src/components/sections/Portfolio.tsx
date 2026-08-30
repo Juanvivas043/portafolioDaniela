@@ -123,14 +123,13 @@ function Card({ piece }: { piece: Piece }) {
         <MediaFrame
           image={category.cover}
           aspect={wide ? ASPECT.landscape : ASPECT.tall}
-          className={wide ? 'lg:aspect-[16/10]' : undefined}
+          className={cn('border hairline', wide && 'lg:aspect-[16/10]')}
           sizes={
             wide
               ? '(max-width: 1024px) 100vw, 58vw'
               : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 42vw'
           }
           parallax={parallax}
-          overlay={28}
           imgClassName="transition-transform duration-[1400ms] ease-expo group-hover:scale-[1.06]"
         />
 
@@ -173,7 +172,7 @@ function Card({ piece }: { piece: Piece }) {
 
 export function Portfolio() {
   return (
-    <Section id="portfolio" tone="blush" aria-labelledby="portfolio-titulo">
+    <Section id="portfolio" tone="wine" aria-labelledby="portfolio-titulo">
       <span
         aria-hidden
         className="pointer-events-none absolute left-3 top-1/3 hidden rotate-180 eyebrow text-fg-faint/60 [writing-mode:vertical-rl] xl:block"
