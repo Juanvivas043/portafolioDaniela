@@ -205,7 +205,7 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
                 <p className="eyebrow text-fg-faint">Escríbeme</p>
                 <a
                   href={`mailto:${site.email}`}
-                  className="block text-lead wrap-break-word text-fg-muted underline decoration-mauve underline-offset-[6px] transition-colors duration-400 hover:text-fg"
+                  className="block text-lead wrap-break-word text-fg-muted underline decoration-wine-soft underline-offset-[6px] transition-colors duration-400 hover:text-fg"
                 >
                   {site.email}
                 </a>

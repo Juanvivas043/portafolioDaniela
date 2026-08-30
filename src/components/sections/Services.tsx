@@ -52,8 +52,8 @@ export function Services() {
           delay={0.22}
           className="lg:col-span-4 lg:col-start-9 lg:self-end lg:pb-3"
         >
-          <span aria-hidden className="block h-px w-16 bg-plum/40" />
-          <p className="mt-6 text-body text-plum/85">
+          <span aria-hidden className="block h-px w-16 bg-wine/40" />
+          <p className="mt-6 text-body text-wine/85">
             Cada encargo llega mezclado, pero siempre aterriza en alguna de estas
             cinco. Abre la que te interese y verás qué entrego exactamente.
           </p>
@@ -94,7 +94,7 @@ export function Services() {
         delay={0.1}
         className="mt-16 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between"
       >
-        <p className="max-w-[36ch] text-lead text-plum">
+        <p className="max-w-[36ch] text-lead text-wine">
           ¿Lo tuyo cruza varias de estas? Es lo más habitual: cuéntamelo y armamos
           el alcance a medida.
         </p>
@@ -102,7 +102,7 @@ export function Services() {
           href="#contacto"
           variant="outline"
           size="md"
-          className="self-start text-plum hover:border-rule sm:self-auto"
+          className="self-start text-wine hover:border-rule sm:self-auto"
         >
           Hablemos del proyecto
         </ButtonLink>
@@ -231,7 +231,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
         <span
           className={cn(
             'eyebrow shrink-0 pt-[0.9em] tabular-nums transition-colors duration-500 ease-expo lg:pt-0',
-            isOpen ? 'text-plum' : 'text-fg-faint group-hover:text-plum',
+            isOpen ? 'text-wine' : 'text-fg-faint group-hover:text-wine',
           )}
         >
           {toIndexLabel(index)}
@@ -243,8 +243,8 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
               className={cn(
                 'grid h-9 w-9 shrink-0 place-items-center border transition duration-500 ease-expo',
                 isOpen
-                  ? 'border-transparent bg-plum text-blush'
-                  : 'hairline text-plum opacity-45 group-hover:border-rule group-hover:opacity-100',
+                  ? 'border-transparent bg-wine text-blush'
+                  : 'hairline text-wine opacity-45 group-hover:border-rule group-hover:opacity-100',
               )}
             >
               <Icon className="h-4 w-4" strokeWidth={1.25} aria-hidden />
@@ -267,7 +267,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
         <span
           aria-hidden
           className={cn(
-            'mt-[0.6em] grid shrink-0 place-items-center text-plum transition-transform duration-500 ease-expo lg:mt-0',
+            'mt-[0.6em] grid shrink-0 place-items-center text-wine transition-transform duration-500 ease-expo lg:mt-0',
             isOpen ? 'rotate-45' : 'group-hover:rotate-90',
           )}
         >

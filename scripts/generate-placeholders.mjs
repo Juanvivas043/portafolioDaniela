@@ -26,14 +26,14 @@ const PROJECTS = path.join(IMAGES, 'proyectos')
 
 const C = {
   paper: '#ffffff',
-  plum: '#540863',
-  mauve: '#92487a',
+  plum: '#50051e', // vinotinto principal
+  mauve: '#9a2f4a', // vinotinto aclarado
   rose: '#e49ba6',
   blush: '#ffd3d5',
-  void: '#060309',
-  carbon: '#110a15',
-  plumDeep: '#2a0432',
-  mauveSoft: '#b06e96',
+  void: '#2a0210', // el mas oscuro de la familia
+  carbon: '#3c0316',
+  plumDeep: '#3c0316',
+  mauveSoft: '#b8546c',
 }
 
 /**

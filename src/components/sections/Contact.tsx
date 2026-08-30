@@ -46,13 +46,13 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <ParallaxGlow
-          color="var(--color-rose)"
+          color="var(--color-wine-soft)"
           size={28}
           speed={0.26}
           className="-top-32 -right-24 opacity-70"
         />
         <ParallaxGlow
-          color="var(--color-rose)"
+          color="var(--color-wine-soft)"
           size={40}
           speed={0.16}
           className="-bottom-40 -left-32"
@@ -125,7 +125,7 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
                     {dato.href ? (
                       <a
                         href={dato.href}
-                        className="tabular-nums underline decoration-mauve underline-offset-[6px] transition-colors duration-300 hover:text-fg-muted hover:decoration-rose"
+                        className="tabular-nums underline decoration-wine-soft underline-offset-[6px] transition-colors duration-300 hover:text-fg-muted hover:decoration-rose"
                       >
                         {dato.value}
                       </a>
@@ -189,7 +189,7 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
             La columna 7 queda vacia a proposito: es el aire que rompe la
             simetria entre los datos y el formulario. El panel oscuro no es
             decorativo: sobre el ciruela, el barrido del boton de envio
-            (plum-deep) se confundiria con el fondo de la seccion.
+            (wine-deep) se confundiria con el fondo de la seccion.
           */}
           <Reveal
             as="div"

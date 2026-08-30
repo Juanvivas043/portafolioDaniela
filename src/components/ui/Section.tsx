@@ -5,10 +5,10 @@ import { cn } from '@/lib/utils'
 /**
  * Tonos del sitio, de mas claro a mas oscuro.
  *
- * El sitio es predominantemente claro: `plum` esta reservado a acentos
+ * El sitio es predominantemente claro: `wine` esta reservado a acentos
  * puntuales (la banda marquee y el pie), no a secciones de contenido.
  */
-export type SectionTone = 'light' | 'paper' | 'blush' | 'plum'
+export type SectionTone = 'light' | 'paper' | 'blush' | 'wine'
 
 export type SectionProps = {
   id: string

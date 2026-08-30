@@ -90,7 +90,7 @@ export function MediaFrame({
       {tintOpacity > 0 ? (
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-plum mix-blend-color"
+          className="pointer-events-none absolute inset-0 bg-wine mix-blend-color"
           style={{ opacity: tintOpacity }}
         />
       ) : null}

@@ -126,9 +126,9 @@ export function ParallaxFrame({
 export function ParallaxGlow({
   className,
   speed = 0.3,
-  color = 'var(--color-rose)',
+  color = 'var(--color-wine-soft)',
   size = 40,
-  opacity = 0.28,
+  opacity = 0.05,
 }: {
   className?: string
   speed?: number

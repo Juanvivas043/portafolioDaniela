@@ -13,7 +13,7 @@ import { marqueeWords } from '@/content/site'
 export function MarqueeBand() {
   return (
     <div className="relative overflow-clip bg-surface py-10 sm:py-14 lg:py-16">
-      <div data-tone="plum"
+      <div data-tone="wine"
         className="ml-[-6%] w-[112%] -rotate-2 border-y hairline bg-surface py-5 text-fg-muted sm:py-7">
         <Marquee
           items={marqueeWords}

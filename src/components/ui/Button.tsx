@@ -28,8 +28,8 @@ const SIZE: Record<ButtonSize, string> = {
  * barrido, no solo al final.
  */
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: 'bg-plum-deep text-blush hover:text-ink',
-  outline: 'border border-plum text-plum hover:border-transparent hover:text-ink',
+  primary: 'bg-wine text-blush hover:text-ink',
+  outline: 'border border-wine text-wine hover:border-transparent hover:text-ink',
   ghost: 'px-0 text-fg-muted hover:text-accent',
 }
 

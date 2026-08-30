@@ -41,7 +41,7 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer data-tone="plum" className="hairline relative isolate border-t bg-surface text-fg">
+    <footer data-tone="wine" className="hairline relative isolate border-t bg-surface text-fg">
       {/* Reparto en doce columnas: 5 para el contacto, que es lo que pesa, y
           dos bloques de 3 alineados al borde derecho. La columna 6 queda vacia
           como respiro entre el email grande y las listas. */}

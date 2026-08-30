@@ -25,7 +25,7 @@ function Backdrop() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-[0.07] mix-blend-multiply"
+          className="object-cover opacity-[0.04] mix-blend-multiply"
         />
       </ParallaxFrame>
 
@@ -35,15 +35,15 @@ function Backdrop() {
       <ParallaxGlow
         speed={0.36}
         size={44}
-        opacity={0.2}
-        color="var(--color-blush)"
+        opacity={0.045}
+        color="var(--color-wine-soft)"
         className="left-[-18%] top-[-10%]"
       />
       <ParallaxGlow
         speed={0.16}
         size={26}
-        opacity={0.16}
-        color="var(--color-rose)"
+        opacity={0.035}
+        color="var(--color-wine)"
         className="right-[-8%] top-[38%]"
       />
 
@@ -210,7 +210,7 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px"
       >
-        <span className="block h-px w-full bg-gradient-to-r from-transparent via-mauve/50 to-transparent" />
+        <span className="block h-px w-full bg-gradient-to-r from-transparent via-wine-soft/50 to-transparent" />
       </Parallax>
     </Section>
   )

@@ -517,7 +517,7 @@ export default async function ProjectPage({ params }: PageProps) {
         </section>
 
         {/* Cierre calido, el mismo tono que la seccion de contacto de la home. */}
-        <section data-tone="plum" className="relative isolate bg-surface py-section text-fg-muted">
+        <section data-tone="wine" className="relative isolate bg-surface py-section text-fg-muted">
           <div className="shell grid gap-x-8 gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Reveal as="p" variant="fade" duration={0.7} className="eyebrow text-fg-faint">
