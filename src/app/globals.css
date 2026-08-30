@@ -13,7 +13,7 @@
      distinta luminosidad; `wine` sale de oscurecer el cherry de referencia
      (#670626) porque a ese nivel el titular sobre crema pesaba poco.
      -------------------------------------------------------------------------- */
-  --color-ivory: #f3ead9; /* crema calido: fondo del sitio */
+  --color-ivory: #efe2c8; /* crema calido: fondo del sitio */
   --color-wine: #50051e; /* vinotinto: texto y bloques oscuros */
   --color-blush: #e8c9c0; /* rosa palo: el color de la interaccion */
 
@@ -25,10 +25,11 @@
 
      La jerarquia de texto NO usa colores nuevos: son mezclas del vino con el
      crema, es decir el mismo color a distinta claridad. Sobre `ivory`:
-       wine        -> 13.6:1
-       wine 88%    ->  9.9:1
-       wine 70%    ->  6.0:1   (minimo para texto pequeno)
-       blush       ->  1.4:1   (NUNCA texto: es un relleno)
+       wine        -> 11.9:1
+       wine 88%    ->  9.2:1
+       wine 70%    ->  5.6:1   (minimo para texto pequeno)
+       wine 62%    ->  4.4:1   (marcas: minimo grafico 3:1)
+       blush       ->  1.2:1   (ni texto ni marca: solo relleno de hover)
      -------------------------------------------------------------------------- */
   --color-surface: var(--color-ivory);
   /* Crema apenas ensombrecido. Sustituye al blanco puro, que era un cuarto
@@ -38,7 +39,10 @@
   --color-fg-muted: color-mix(in oklab, var(--color-wine) 88%, var(--color-ivory));
   --color-fg-faint: color-mix(in oklab, var(--color-wine) 70%, var(--color-ivory));
   --color-accent: var(--color-wine);
-  --color-decor: var(--color-blush); /* relleno de interaccion, nunca texto */
+  /* Marcas decorativas: puntos, separadores, borde de foco. Sobre crema NO
+     puede ser el rosa palo (1.2:1, invisible); es un vino aclarado que llega a
+     ~4:1, suficiente para un indicador grafico. */
+  --color-decor: color-mix(in oklab, var(--color-wine) 62%, var(--color-ivory));
   --color-rule: color-mix(in oklab, var(--color-wine) 26%, transparent);
 
   /* --- Tipografia ---------------------------------------------------------- */

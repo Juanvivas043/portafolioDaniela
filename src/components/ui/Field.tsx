@@ -55,7 +55,7 @@ const controlBase = cn(
   'placeholder:text-current/35 placeholder:italic',
   // El box-shadow engrosa la regla al enfocar sin empujar el layout, cosa que
   // si haria cambiar `border-b` a `border-b-2`.
-  'focus:border-decor focus:shadow-[0_1px_0_0_var(--color-blush)] focus:outline-none',
+  'focus:border-decor focus:shadow-[0_1px_0_0_var(--color-decor)] focus:outline-none',
   'disabled:cursor-not-allowed disabled:opacity-45',
   // El foco propio del campo ya es la regla: el outline global sobraria.
   'focus-visible:outline-none',
@@ -63,7 +63,7 @@ const controlBase = cn(
 
 /** Estado de error: la regla se tine y se engrosa de forma permanente. */
 const controlInvalid =
-  'border-decor shadow-[0_1px_0_0_color-mix(in_oklab,var(--color-blush)_70%,transparent)]'
+  'border-decor shadow-[0_1px_0_0_color-mix(in_oklab,var(--color-decor)_70%,transparent)]'
 
 export type FieldProps = {
   label: string
