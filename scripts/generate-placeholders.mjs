@@ -29,7 +29,7 @@ const C = {
   // y el rosa palo entran solo como reflejo y como trazo, nunca como masa: si
   // dominan, la imagen deja de leerse como vinotinto.
   paper: '#e6d4ac', // crema, solo trazo
-  blush: '#e8c9c0', // rosa palo, solo reflejo
+  blush: '#d0b597', // crema sombreado, solo reflejo
   void: '#26030e', // vino casi negro
   carbon: '#340414',
   plumDeep: '#43041a',

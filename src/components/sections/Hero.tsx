@@ -9,7 +9,7 @@ import { MediaFrame } from '@/components/ui/MediaFrame'
 import { Section } from '@/components/ui/Section'
 import { about } from '@/content/about'
 import { site } from '@/content/site'
-import { ASPECT, SIZES } from '@/lib/images'
+import { ASPECT, imageUrl, SIZES } from '@/lib/images'
 
 // Se resuelve en build (Server Component + SSG): evita tener que tocar el
 // codigo cada enero para que el ano del margen siga siendo el correcto.
@@ -21,7 +21,7 @@ function Backdrop() {
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
       <ParallaxFrame speed={0.14} className="absolute inset-0">
         <Image
-          src="/images/textura-hero.webp"
+          src={imageUrl('/images/textura-hero.webp')}
           alt=""
           fill
           sizes="100vw"

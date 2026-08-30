@@ -1,4 +1,4 @@
-import { blurMap } from '@/content/generated/blur'
+import { blurMap, versionMap } from '@/content/generated/blur'
 import type { ProjectImage } from '@/types'
 
 /**
@@ -22,7 +22,30 @@ export function image(
   height: number,
 ): ProjectImage {
   const blurDataURL = blurMap[src]
-  return blurDataURL ? { src, alt, width, height, blurDataURL } : { src, alt, width, height }
+
+  /* La huella del contenido viaja en la URL. Los archivos de `public/` tienen
+     nombre fijo y contenido que si cambia, asi que sin esto el navegador —que
+     los cachea un ano— seguiria mostrando la version anterior indefinidamente.
+     Paso de verdad: tras repintar la paleta seguian viendose los marcadores
+     morados. */
+  const version = versionMap[src]
+  const url = version ? `${src}?v=${version}` : src
+
+  return blurDataURL
+    ? { src: url, alt, width, height, blurDataURL }
+    : { src: url, alt, width, height }
+}
+
+/**
+ * URL de una imagen decorativa que no pasa por `image()`.
+ *
+ * Existe para las que se referencian sueltas (una textura de fondo, por
+ * ejemplo): sin la huella se quedarian congeladas en la cache igual que se
+ * quedaron los marcadores al repintar la paleta.
+ */
+export function imageUrl(src: string): string {
+  const version = versionMap[src]
+  return version ? `${src}?v=${version}` : src
 }
 
 /** Relaciones de aspecto usadas en el sitio, como clases de Tailwind. */

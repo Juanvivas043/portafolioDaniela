@@ -9,7 +9,8 @@
  * Las claves salen ordenadas alfabeticamente: el archivo se regenera entero en
  * cada ejecucion y sin un orden fijo el diff seria ruido puro.
  */
-import { mkdir, readdir, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -63,19 +64,35 @@ async function main() {
     /* La clave es la ruta publica tal cual la escribe `image()` en el
        contenido, siempre con barras normales aunque el script corra en Windows. */
     const key = `/images/${rel.split(path.sep).join('/')}`
-    const buffer = await sharp(path.join(IMAGES, rel))
+    const absolute = path.join(IMAGES, rel)
+    const buffer = await sharp(absolute)
       .resize({ width: LQIP_WIDTH })
       .webp({ quality: LQIP_QUALITY, effort: 6 })
       .toBuffer()
-    entries.push([key, `data:image/webp;base64,${buffer.toString('base64')}`])
+
+    /* Huella del archivo, no de la fecha: si el contenido no cambia el diff
+       queda vacio, y si cambia la URL cambia con el. Es lo que permite servir
+       las imagenes con cache de un ano sin que el navegador se quede con una
+       version vieja. */
+    const version = createHash('sha1').update(await readFile(absolute)).digest('hex').slice(0, 8)
+
+    entries.push([key, `data:image/webp;base64,${buffer.toString('base64')}`, version])
   }
 
   entries.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
 
   const body = entries.map(([key, value]) => `  '${key}': '${value}',`).join('\n')
-  const contents = `${HEADER}\nexport const blurMap: Record<string, string> = ${
-    entries.length === 0 ? '{}' : `{\n${body}\n}`
-  }\n`
+  const versions = entries.map(([key, , version]) => `  '${key}': '${version}',`).join('\n')
+  const contents =
+    `${HEADER}\nexport const blurMap: Record<string, string> = ${
+      entries.length === 0 ? '{}' : `{\n${body}\n}`
+    }\n\n` +
+    `/**\n * Huella del contenido de cada imagen. \`image()\` la anade a la URL como\n` +
+    ` * \`?v=\`, de modo que al cambiar un archivo cambia su URL y el navegador\n` +
+    ` * vuelve a pedirlo pese a la cache larga.\n */\n` +
+    `export const versionMap: Record<string, string> = ${
+      entries.length === 0 ? '{}' : `{\n${versions}\n}`
+    }\n`
 
   await mkdir(path.dirname(TARGET), { recursive: true })
   await writeFile(TARGET, contents, 'utf8')

@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
     // Anchos alineados con los breakpoints reales del sitio (evita generar variantes muertas).
     deviceSizes: [360, 480, 640, 768, 1024, 1280, 1536, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Las URLs de imagen llevan una huella del contenido (`?v=...`) para que
+    // al cambiar un archivo el navegador vuelva a pedirlo. Next 16 exige
+    // declarar que rutas locales pueden llevar query string.
+    localPatterns: [{ pathname: "/images/**" }],
+
     // Next 16 solo sirve las calidades declaradas aqui. 75 es su defecto y
     // basta para texturas y portadas; 90 se reserva a la fotografia real,
     // donde el reencodeo agresivo se ve en la piel y en los tejidos.
@@ -28,7 +33,12 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['lucide-react', 'motion'],
   },
 
-  // Cabeceras de cache agresivas para media inmutable servida desde /public.
+  // Cache de un ano para el media de /public.
+  //
+  // `immutable` solo es honesto porque las URLs llevan la huella del contenido
+  // (ver `image()` en src/lib/images.ts): al cambiar un archivo cambia su URL.
+  // Sin esa huella esta cabecera era un fallo: los nombres son fijos y el
+  // contenido no, asi que el navegador se quedaba un ano con la version vieja.
   async headers() {
     return [
       {
