@@ -13,7 +13,7 @@
      distinta luminosidad; `wine` sale de oscurecer el cherry de referencia
      (#670626) porque a ese nivel el titular sobre crema pesaba poco.
      -------------------------------------------------------------------------- */
-  --color-ivory: #f7f2ea; /* crema calido: fondo del sitio */
+  --color-ivory: #f3ead9; /* crema calido: fondo del sitio */
   --color-wine: #50051e; /* vinotinto: texto y bloques oscuros */
   --color-blush: #e8c9c0; /* rosa palo: el color de la interaccion */
 
