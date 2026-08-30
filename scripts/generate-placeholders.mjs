@@ -25,15 +25,17 @@ const PROJECTS = path.join(IMAGES, 'proyectos')
 /* -------------------------------------------------------------------------- */
 
 const C = {
-  paper: '#ffffff',
-  plum: '#50051e', // vinotinto principal
-  mauve: '#9a2f4a', // vinotinto aclarado
-  rose: '#e49ba6',
-  blush: '#ffd3d5',
-  void: '#2a0210', // el mas oscuro de la familia
-  carbon: '#3c0316',
-  plumDeep: '#3c0316',
-  mauveSoft: '#b8546c',
+  // Tres colores y nada mas. Los intermedios son mezclas de vino y crema, es
+  // decir el mismo color a distinta claridad, no colores nuevos.
+  paper: '#f7f2ea',
+  plum: '#50051e',
+  mauve: '#7a2c3c',
+  rose: '#e8c9c0',
+  blush: '#f0dcd4',
+  void: '#3a0416',
+  carbon: '#50051e',
+  plumDeep: '#43041a',
+  mauveSoft: '#a4525c',
 }
 
 /**

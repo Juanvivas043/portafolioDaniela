@@ -13,14 +13,9 @@
      distinta luminosidad; `wine` sale de oscurecer el cherry de referencia
      (#670626) porque a ese nivel el titular sobre crema pesaba poco.
      -------------------------------------------------------------------------- */
-  --color-ink: #000000;
-  --color-paper: #ffffff;
-  --color-ivory: #f7f2ea; /* warm ivory: base del sitio */
-  --color-wine: #50051e; /* vinotinto principal */
-  --color-wine-deep: #3c0316; /* vinotinto sombreado: pie y banda */
-  --color-wine-soft: #9a2f4a; /* vinotinto aclarado: etiquetas y metadatos */
-  --color-rose: #e49ba6;
-  --color-blush: #ffd3d5;
+  --color-ivory: #f7f2ea; /* crema calido: fondo del sitio */
+  --color-wine: #50051e; /* vinotinto: texto y bloques oscuros */
+  --color-blush: #e8c9c0; /* rosa palo: el color de la interaccion */
 
   /* --- Roles semanticos -----------------------------------------------------
      El sitio es claro. Cada seccion declara un TONO (ver `Section.tsx`) y el
@@ -28,21 +23,23 @@
      un color crudo. Cambiar la temperatura del sitio entero es reescribir los
      bloques `[data-tone]` de mas abajo, no doscientas clases.
 
-     Los valores de aqui son el tono claro por defecto, y estan elegidos para
-     cumplir contraste sobre `ivory`:
-       ink       sobre ivory -> 18.8:1
-       wine      sobre ivory -> 13.4:1
-       wine-soft sobre ivory ->  6.5:1   (suficiente para texto pequeno)
-       rose      sobre ivory ->  2.0:1   (NUNCA texto: solo decoracion)
+     La jerarquia de texto NO usa colores nuevos: son mezclas del vino con el
+     crema, es decir el mismo color a distinta claridad. Sobre `ivory`:
+       wine        -> 13.6:1
+       wine 88%    ->  9.9:1
+       wine 70%    ->  6.0:1   (minimo para texto pequeno)
+       blush       ->  1.4:1   (NUNCA texto: es un relleno)
      -------------------------------------------------------------------------- */
-  --color-surface: var(--color-ivory); /* fondo de la seccion */
-  --color-surface-alt: #ffffff; /* superficie interior, tarjetas y campos */
-  --color-fg: var(--color-ink); /* texto principal */
-  --color-fg-muted: var(--color-wine); /* texto secundario y titulares */
-  --color-fg-faint: var(--color-wine-soft); /* etiquetas y metadatos */
-  --color-accent: var(--color-wine); /* acento CON requisito de contraste */
-  --color-decor: var(--color-rose); /* acento SIN requisito: filetes, puntos */
-  --color-rule: color-mix(in oklab, var(--color-wine-soft) 38%, transparent);
+  --color-surface: var(--color-ivory);
+  /* Crema apenas ensombrecido. Sustituye al blanco puro, que era un cuarto
+     color colandose por la puerta de atras. */
+  --color-surface-alt: color-mix(in oklab, var(--color-ivory) 95%, var(--color-wine));
+  --color-fg: var(--color-wine);
+  --color-fg-muted: color-mix(in oklab, var(--color-wine) 88%, var(--color-ivory));
+  --color-fg-faint: color-mix(in oklab, var(--color-wine) 70%, var(--color-ivory));
+  --color-accent: var(--color-wine);
+  --color-decor: var(--color-blush); /* relleno de interaccion, nunca texto */
+  --color-rule: color-mix(in oklab, var(--color-wine) 26%, transparent);
 
   /* --- Tipografia ---------------------------------------------------------- */
   /* `next/font` inyecta estas dos variables en <html>; ya traen su propio
@@ -141,34 +138,29 @@
    =========================================================================== */
 [data-tone='light'] {
   --color-surface: var(--color-ivory);
-  --color-surface-alt: var(--color-paper);
 }
 
-[data-tone='paper'] {
-  --color-surface: var(--color-paper);
-  --color-surface-alt: var(--color-ivory);
-}
-
-/* Rosa palo. `wine-soft` sobre `blush` da 5.4:1, asi que las etiquetas siguen
-   siendo legibles sin subir de tono. */
+/* Rosa palo a seccion entera. El vino encima da 9.7:1, asi que aqui el texto
+   puede ir a plena intensidad sin ajustes. */
 [data-tone='blush'] {
   --color-surface: var(--color-blush);
-  --color-surface-alt: var(--color-ivory);
+  --color-surface-alt: color-mix(in oklab, var(--color-blush) 92%, var(--color-ivory));
+  --color-fg-faint: color-mix(in oklab, var(--color-wine) 70%, var(--color-blush));
   --color-rule: color-mix(in oklab, var(--color-wine) 30%, transparent);
 }
 
-/* Vinotinto profundo. Es el unico bloque oscuro del sitio, reservado a la
-   banda marquee y al pie: da base a la pagina sin devolver el negro. */
+/* Vinotinto a seccion entera: la banda marquee y el pie. Es el contrapeso
+   oscuro del sitio, y sigue siendo el mismo unico vino. */
 [data-tone='wine'] {
-  --color-surface: var(--color-wine-deep);
-  --color-surface-alt: var(--color-wine);
+  --color-surface: var(--color-wine);
+  --color-surface-alt: color-mix(in oklab, var(--color-wine) 88%, var(--color-ivory));
   --color-fg: var(--color-ivory);
-  --color-fg-muted: var(--color-blush);
-  /* 72% de blush sobre el vino mantiene el minimo de 4.5:1 en texto pequeno. */
-  --color-fg-faint: color-mix(in oklab, var(--color-blush) 72%, var(--color-wine-deep));
-  --color-accent: var(--color-rose);
-  --color-decor: var(--color-rose);
-  --color-rule: color-mix(in oklab, var(--color-blush) 30%, transparent);
+  --color-fg-muted: color-mix(in oklab, var(--color-ivory) 90%, var(--color-wine));
+  /* 72% de crema sobre el vino mantiene el minimo de 4.5:1 en texto pequeno. */
+  --color-fg-faint: color-mix(in oklab, var(--color-ivory) 72%, var(--color-wine));
+  --color-accent: var(--color-blush);
+  --color-decor: var(--color-blush);
+  --color-rule: color-mix(in oklab, var(--color-ivory) 26%, transparent);
 }
 
 /* ===========================================================================
@@ -224,8 +216,8 @@
   }
 
   ::selection {
-    background-color: var(--color-rose);
-    color: var(--color-ink);
+    background-color: var(--color-blush);
+    color: var(--color-wine);
   }
 
   /* Los titulares respiran mejor en ciruela que en negro puro sobre crema. */
@@ -246,7 +238,7 @@
   /* Scrollbar discreta, en marca. */
   @supports (scrollbar-color: auto) {
     html {
-      scrollbar-color: var(--color-wine-soft) var(--color-ivory);
+      scrollbar-color: var(--color-wine) var(--color-ivory);
       scrollbar-width: thin;
     }
   }

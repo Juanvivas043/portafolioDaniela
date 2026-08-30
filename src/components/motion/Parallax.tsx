@@ -126,7 +126,7 @@ export function ParallaxFrame({
 export function ParallaxGlow({
   className,
   speed = 0.3,
-  color = 'var(--color-wine-soft)',
+  color = 'var(--color-fg-faint)',
   size = 40,
   opacity = 0.05,
 }: {

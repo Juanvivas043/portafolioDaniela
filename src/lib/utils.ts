@@ -29,13 +29,8 @@ const twMerge = extendTailwindMerge({
         'decor',
         'rule',
         // Paleta cruda
-        'ink',
-        'paper',
         'ivory',
         'wine',
-        'wine-deep',
-        'wine-soft',
-        'rose',
         'blush',
       ],
     },

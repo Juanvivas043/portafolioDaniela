@@ -26,7 +26,7 @@ export function Services() {
   const [openSlug, setOpenSlug] = useState<string | null>(null)
 
   return (
-    <Section id="servicios" tone="paper" aria-labelledby={TITLE_ID}>
+    <Section id="servicios" tone="light" aria-labelledby={TITLE_ID}>
       {/* Etiqueta de margen: solo cabe cuando la ventana supera el ancho del
           shell mas sus canales, de ahi el breakpoint a medida. */}
       <span
@@ -222,7 +222,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
               className="block h-56 w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 mix-blend-multiply blur-2xl transition-opacity duration-500 ease-expo group-hover:opacity-60"
               style={{
                 backgroundImage:
-                  'radial-gradient(circle, var(--color-rose) 0%, var(--color-blush) 48%, transparent 72%)',
+                  'radial-gradient(circle, var(--color-blush) 0%, var(--color-blush) 48%, transparent 72%)',
               }}
             />
           </motion.span>
@@ -251,7 +251,7 @@ function ServiceRow({ service, index, isOpen, onToggle }: ServiceRowProps) {
             </span>
             <span
               className={cn(
-                'block text-h3 text-ink transition-transform duration-500 ease-expo md:text-h2',
+                'block text-h3 text-fg transition-transform duration-500 ease-expo md:text-h2',
                 isOpen ? 'translate-x-1.5' : 'group-hover:translate-x-1.5',
               )}
             >

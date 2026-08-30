@@ -36,7 +36,7 @@ function Backdrop() {
         speed={0.36}
         size={44}
         opacity={0.045}
-        color="var(--color-wine-soft)"
+        color="var(--color-fg-faint)"
         className="left-[-18%] top-[-10%]"
       />
       <ParallaxGlow
@@ -210,7 +210,7 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px"
       >
-        <span className="block h-px w-full bg-gradient-to-r from-transparent via-wine-soft/50 to-transparent" />
+        <span className="block h-px w-full bg-gradient-to-r from-transparent via-rule to-transparent" />
       </Parallax>
     </Section>
   )

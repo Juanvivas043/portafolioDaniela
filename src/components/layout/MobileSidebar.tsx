@@ -119,7 +119,7 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.5, ease: EXPO } }}
           exit={{ opacity: 0, transition: { duration: 0.4, ease: QUART } }}
-          className="fixed inset-0 z-70 cursor-pointer bg-ink/70 backdrop-blur-[3px] lg:hidden"
+          className="fixed inset-0 z-70 cursor-pointer bg-wine/70 backdrop-blur-[3px] lg:hidden"
         />
       ) : null}
 
@@ -205,7 +205,7 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
                 <p className="eyebrow text-fg-faint">Escríbeme</p>
                 <a
                   href={`mailto:${site.email}`}
-                  className="block text-lead wrap-break-word text-fg-muted underline decoration-wine-soft underline-offset-[6px] transition-colors duration-400 hover:text-fg"
+                  className="block text-lead wrap-break-word text-fg-muted underline decoration-current underline-offset-[6px] transition-colors duration-400 hover:text-fg"
                 >
                   {site.email}
                 </a>

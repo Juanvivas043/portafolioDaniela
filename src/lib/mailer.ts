@@ -17,12 +17,12 @@ export type SendResult = { ok: true } | { ok: false; reason: string }
 
 /** Paleta de marca en hex: los clientes de correo no entienden variables CSS. */
 const COLOR = {
-  void: '#2a0210',
-  carbon: '#3c0316',
+  void: '#3a0416',
+  carbon: '#43041a',
   plum: '#50051e',
-  mauve: '#9a2f4a',
-  rose: '#e49ba6',
-  blush: '#ffd3d5',
+  mauve: '#7a2c3c',
+  rose: '#e8c9c0',
+  blush: '#f0dcd4',
   cream: '#f7f2ea',
   paper: '#ffffff',
 } as const

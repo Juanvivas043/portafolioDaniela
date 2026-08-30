@@ -209,7 +209,7 @@ export function ContactForm({
           Si es algo urgente, escríbeme directamente a{' '}
           <a
             href={`mailto:${site.email}`}
-            className="text-fg-muted underline decoration-wine-soft underline-offset-4 transition-colors duration-300 hover:decoration-rose"
+            className="text-fg-muted underline decoration-current underline-offset-4 transition-colors duration-300 hover:decoration-current"
           >
             {site.email}
           </a>
@@ -399,7 +399,7 @@ export function ContactForm({
             O escríbeme a{' '}
             <a
               href={`mailto:${site.email}`}
-              className="text-current/70 underline decoration-wine-soft underline-offset-4 transition-colors duration-300 hover:text-accent"
+              className="text-current/70 underline decoration-current underline-offset-4 transition-colors duration-300 hover:text-accent"
             >
               {site.email}
             </a>

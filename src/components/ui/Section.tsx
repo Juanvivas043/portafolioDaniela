@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
  * El sitio es predominantemente claro: `wine` esta reservado a acentos
  * puntuales (la banda marquee y el pie), no a secciones de contenido.
  */
-export type SectionTone = 'light' | 'paper' | 'blush' | 'wine'
+export type SectionTone = 'light' | 'blush' | 'wine'
 
 export type SectionProps = {
   id: string
