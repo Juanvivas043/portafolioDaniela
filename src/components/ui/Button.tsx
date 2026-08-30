@@ -20,16 +20,20 @@ const SIZE: Record<ButtonSize, string> = {
 }
 
 /**
- * Reposo OSCURO, hover claro.
+ * Reposo oscuro, hover claro — pero todo por ROL, ningun color crudo.
  *
- * Sobre un sitio claro el boton tiene que pesar, y el barrido lo aclara al
- * pasar por encima. El texto termina en tinta porque para entonces detras hay
- * rosa palo: es el par que mantiene el contraste durante y despues del
- * barrido, no solo al final.
+ * El boton vive sobre crema y tambien dentro del panel de contacto, que es
+ * vinotinto. Con `bg-wine` fijo, ahi dentro quedaba vino sobre vino y el boton
+ * desaparecia. Con `bg-accent` se invierte solo: oscuro sobre claro, claro
+ * sobre oscuro, porque el tono redefine el rol por debajo.
+ *
+ * El texto del hover si es `wine` literal y no un rol. El relleno que entra
+ * siempre es claro —rosa palo sobre crema, crema sobre vino— asi que el vino es
+ * el unico color que contrasta con los dos.
  */
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: 'bg-wine text-ivory hover:text-wine',
-  outline: 'border border-wine bg-transparent text-wine hover:text-wine',
+  primary: 'bg-accent text-surface hover:text-wine',
+  outline: 'border border-accent bg-transparent text-accent hover:text-wine',
   ghost: 'px-0 text-fg-muted hover:text-accent',
 }
 
@@ -58,7 +62,7 @@ function Sweep({ variant }: { variant: ButtonVariant }) {
   return (
     <span
       aria-hidden
-      className="absolute inset-0 origin-right scale-x-0 bg-blush transition-transform duration-500 ease-expo group-hover:origin-left group-hover:scale-x-100"
+      className="absolute inset-0 origin-right scale-x-0 bg-hover transition-transform duration-500 ease-expo group-hover:origin-left group-hover:scale-x-100"
     />
   )
 }

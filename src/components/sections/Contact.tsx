@@ -1,13 +1,11 @@
 import { ArrowUpRight } from 'lucide-react'
 
 import { ContactForm } from '@/components/forms/ContactForm'
-import { ParallaxGlow } from '@/components/motion/Parallax'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { site } from '@/content/site'
 import { socials } from '@/content/socials'
-import { cn } from '@/lib/utils'
 
 export type ContactProps = {
   className?: string
@@ -39,24 +37,15 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
       tone="light"
       contained={false}
       aria-labelledby={titleId}
-      className={cn('bg-linear-to-b from-blush from-0% to-surface to-55%', className)}
+      className={className}
     >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <ParallaxGlow
-          color="var(--color-fg-faint)"
-          size={28}
-          speed={0.26}
-          className="-top-32 -right-24 opacity-70"
-        />
-        <ParallaxGlow
-          color="var(--color-fg-faint)"
-          size={40}
-          speed={0.16}
-          className="-bottom-40 -left-32"
-        />
+        {/* Sin halos ni degradado: la seccion es crema plano. Los dos halos
+            estaban para reforzar el degradado que arrancaba en rosa palo, y sin
+            el solo ensuciaban el fondo. */}
         {/* `writing-mode` en vez de `rotate`: la caja de layout nace estrecha,
             asi la etiqueta del margen no puede ensanchar la pagina. */}
         <span
@@ -93,7 +82,12 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
                 href={`mailto:${site.email}`}
                 className="group mt-4 inline-block max-w-full"
               >
-                <span className="block max-w-full text-h3 leading-none wrap-break-word text-fg transition-colors duration-500 ease-expo group-hover:text-fg-muted sm:text-h2">
+                {/* Tamano fluido en vez de la escala fija: un correo es una
+                    sola palabra sin puntos de corte, asi que si no cabe se
+                    partia a mitad («...jimenez.co / m»). Ahora encoge hasta
+                    caber y `wrap-break-word` queda solo de red de seguridad
+                    para direcciones mucho mas largas. */}
+                <span className="block max-w-full text-[clamp(1.375rem,3.1vw,2.75rem)] leading-none wrap-break-word text-fg transition-colors duration-500 ease-expo group-hover:text-fg-muted">
                   {site.email}
                 </span>
                 {/* Regla base siempre visible; el acento la recorre al pasar. */}
@@ -198,7 +192,14 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
             amount={0.15}
             className="lg:col-span-5 lg:col-start-8 lg:mt-32"
           >
-            <div className="relative bg-surface/70 p-6 sm:p-10">
+            {/* El panel va en vinotinto para que el formulario sea lo que
+                destaque de la seccion. Declara su propio `data-tone`, asi que
+                las etiquetas, los filetes, el borde de foco y el boton de envio
+                se recolocan solos: el formulario no sabe sobre que fondo esta. */}
+            <div
+              data-tone="wine"
+              className="relative bg-surface p-7 text-fg sm:p-10"
+            >
               <span
                 aria-hidden
                 className="absolute inset-x-0 top-0 h-px bg-decor/60"

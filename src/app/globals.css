@@ -38,6 +38,10 @@
      puede ser el rosa palo (1.2:1, invisible); es un vino aclarado que llega a
      ~4:1, suficiente para un indicador grafico. */
   --color-decor: color-mix(in oklab, var(--color-wine) 62%, var(--color-ivory));
+  /* Relleno que entra al pasar el raton. Sobre crema es el rosa palo; sobre
+     el vino tiene que ser el crema, porque el rosa sobre vino apenas cambia.
+     Es un ROL y no un color fijo justamente por eso. */
+  --color-hover: var(--color-blush);
   --color-rule: color-mix(in oklab, var(--color-wine) 26%, transparent);
 
   /* --- Tipografia ---------------------------------------------------------- */
@@ -176,6 +180,7 @@
   --color-fg-faint: color-mix(in oklab, var(--color-ivory) 72%, var(--color-wine));
   --color-accent: var(--color-blush);
   --color-decor: var(--color-blush);
+  --color-hover: var(--color-ivory);
   --color-rule: color-mix(in oklab, var(--color-ivory) 26%, transparent);
 }
 
