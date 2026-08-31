@@ -70,7 +70,7 @@ export function Header() {
         initial={false}
         animate={{ y: hidden && !reduced ? '-102%' : '0%' }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed inset-x-0 top-0 z-90"
+        className="fixed inset-x-0 top-0 z-50"
       >
         <div
           aria-hidden

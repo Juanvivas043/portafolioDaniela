@@ -119,7 +119,7 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.5, ease: EXPO } }}
           exit={{ opacity: 0, transition: { duration: 0.4, ease: QUART } }}
-          className="fixed inset-0 z-70 cursor-pointer bg-wine/70 backdrop-blur-[3px] lg:hidden"
+          className="fixed inset-0 z-80 cursor-pointer bg-wine/70 backdrop-blur-[3px] lg:hidden"
         />
       ) : null}
 
@@ -133,7 +133,7 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
           aria-label="Menú de navegación"
           tabIndex={-1}
           {...panelMotion}
-          className="hairline fixed top-0 right-0 z-80 flex h-dvh w-[84%] max-w-104 flex-col overflow-x-clip overflow-y-auto border-l bg-surface-alt lg:hidden"
+          className="hairline fixed top-0 right-0 z-90 flex h-dvh w-[84%] max-w-104 flex-col overflow-hidden border-l bg-surface-alt lg:hidden"
         >
           <button
             type="button"
@@ -147,7 +147,7 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
             </span>
           </button>
 
-          <div className="relative z-10 flex min-h-full flex-col px-7 pt-28 pb-10 sm:px-9">
+          <div className="relative z-10 flex flex-1 flex-col overflow-y-auto px-7 pt-28 pb-10 sm:px-9">
             <div className="pb-4">
               <span className="eyebrow text-fg-faint">{site.role}</span>
             </div>
