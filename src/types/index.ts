@@ -1,12 +1,16 @@
 import type { LucideIcon } from 'lucide-react'
 
-/** Entrada de navegacion. El `href` es siempre un anchor de la home. */
+/** Entrada de navegacion. Anchor de la home o URL externa. */
 export type NavItem = {
-  /** Anchor completo, p. ej. `#sobre-mi`. */
+  /** Anchor completo (p. ej. `#sobre-mi`) o URL absoluta externa. */
   href: string
-  /** Id de la seccion sin `#`, usado por el observador de seccion activa. */
+  /** Id unico de la seccion o del elemento. */
   id: string
   label: string
+  /** `true` si enlaza a una pagina o recurso externo fuera del sitio. */
+  external?: boolean
+  /** Subitems para menus desplegables. */
+  children?: readonly NavItem[]
 }
 
 /** Servicio ofrecido. */

@@ -78,7 +78,12 @@ export function Footer() {
           <ul className="mt-4 flex flex-col gap-3">
             {navItems.map((item, i) => (
               <li key={item.id}>
-                <NavLink href={item.href} label={item.label} index={i - 1} />
+                <NavLink
+                  href={item.href}
+                  label={item.label}
+                  index={i - 1}
+                  external={item.external}
+                />
               </li>
             ))}
           </ul>

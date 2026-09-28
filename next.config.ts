@@ -52,6 +52,16 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+
+  async redirects() {
+    return [
+      {
+        source: '/media-kit',
+        destination: 'https://dajidress.my.canva.site/media-kit-dajidress',
+        permanent: false,
+      },
+    ]
+  },
 }
 
 export default nextConfig

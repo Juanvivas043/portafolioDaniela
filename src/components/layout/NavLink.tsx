@@ -1,4 +1,8 @@
+'use client'
+
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { ArrowUpRight } from 'lucide-react'
 
 import { cn, toIndexLabel } from '@/lib/utils'
 
@@ -13,6 +17,8 @@ export type NavLinkProps = {
   onClick?: () => void
   className?: string
   variant?: NavLinkVariant
+  /** Indica si es un enlace externo fuera del sitio. */
+  external?: boolean
 }
 
 /**
@@ -41,14 +47,20 @@ export function NavLink({
   onClick,
   className,
   variant = 'header',
+  external = false,
 }: NavLinkProps) {
+  const pathname = usePathname()
+  const effectiveHref =
+    pathname !== '/' && href.startsWith('#') ? `/${href}` : href
   const numeral = index === undefined ? null : toIndexLabel(index)
 
   if (variant === 'sidebar') {
     return (
       <Link
-        href={href}
+        href={effectiveHref}
         onClick={onClick}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
         aria-current={active ? 'true' : undefined}
         className={cn(
           'group hairline flex items-baseline gap-5 border-t py-5 transition-colors duration-500 ease-expo sm:gap-7',
@@ -68,8 +80,14 @@ export function NavLink({
           </span>
         ) : null}
 
-        <span className="relative inline-block text-h3 leading-none transition-transform duration-600 ease-expo group-hover:translate-x-1.5">
-          {label}
+        <span className="relative inline-flex items-center gap-1.5 text-h3 leading-none transition-transform duration-600 ease-expo group-hover:translate-x-1.5">
+          <span>{label}</span>
+          {external ? (
+            <ArrowUpRight
+              aria-hidden
+              className="size-5 shrink-0 opacity-60 transition-transform duration-500 ease-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+            />
+          ) : null}
           <Sweep active={active} />
         </span>
 
@@ -86,13 +104,15 @@ export function NavLink({
 
   return (
     <Link
-      href={href}
+      href={effectiveHref}
       onClick={onClick}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
       aria-current={active ? 'true' : undefined}
       className={cn(
         // 'whitespace-nowrap': con tracking amplio, una etiqueta de dos palabras
         // parte en dos lineas y descuadra la linea base de toda la navegacion.
-        'group eyebrow relative inline-flex items-center gap-2 py-1 whitespace-nowrap transition-colors duration-500 ease-expo',
+        'group eyebrow relative inline-flex items-center gap-1.5 py-1 whitespace-nowrap transition-colors duration-500 ease-expo',
         active ? 'text-fg-muted' : 'text-fg-muted hover:text-fg-muted',
         className,
       )}
@@ -102,7 +122,13 @@ export function NavLink({
           {numeral}
         </span>
       ) : null}
-      {label}
+      <span>{label}</span>
+      {external ? (
+        <ArrowUpRight
+          aria-hidden
+          className="size-3 shrink-0 opacity-60 transition-transform duration-300 ease-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+        />
+      ) : null}
       <Sweep active={active} />
     </Link>
   )

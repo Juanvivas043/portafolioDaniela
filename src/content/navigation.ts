@@ -10,11 +10,30 @@ import type { NavItem } from '@/types'
 export const navItems: readonly NavItem[] = [
   { id: 'inicio', href: '#inicio', label: 'Inicio' },
   { id: 'sobre-mi', href: '#sobre-mi', label: 'Sobre mí' },
-  { id: 'servicios', href: '#servicios', label: 'Servicios' },
+  {
+    id: 'servicios',
+    href: '#servicios',
+    label: 'Servicios',
+    children: [
+      {
+        id: 'your-signature-formula',
+        href: '/servicios/your-signature-formula',
+        label: 'Your Signature Formula',
+      },
+    ],
+  },
   { id: 'portfolio', href: '#portfolio', label: 'Portfolio' },
   { id: 'trayectoria', href: '#trayectoria', label: 'Trayectoria' },
+  {
+    id: 'media-kit',
+    href: 'https://dajidress.my.canva.site/media-kit-dajidress',
+    label: 'Media Kit',
+    external: true,
+  },
   { id: 'contacto', href: '#contacto', label: 'Contacto' },
 ] as const
 
-/** Ids en orden de documento, para `useActiveSection`. */
-export const sectionIds = navItems.map((item) => item.id)
+/** Ids de secciones en la home (solo las que existen en el DOM), para `useActiveSection`. */
+export const sectionIds = navItems
+  .filter((item) => item.href.startsWith('#'))
+  .map((item) => item.id)
