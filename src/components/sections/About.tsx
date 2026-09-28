@@ -41,33 +41,61 @@ export function About() {
           <SectionHeading
             index={toIndexLabel(0)}
             eyebrow="Sobre mí"
-            title="Detrás de cada pieza hay una conversación"
-            scriptWords={[6]}
+            title="Sobre dajidress"
+            scriptWords={[1]}
             titleId={TITLE_ID}
             titleClassName="max-w-[15ch]"
           />
+
+          <Reveal variant="up" delay={0.08} className="mt-6 space-y-1.5 border-l-2 border-accent/40 pl-4">
+            <p className="font-serif text-lg sm:text-xl font-medium text-fg">
+              ¡Hola! Me llamo Daniela, pero dime <span className="script-accent text-accent text-2xl font-normal">Daji</span>
+            </p>
+            <p className="eyebrow tracking-wider text-fg-faint">
+              Fashion Stylist · Corporate Girl · Dirección Creativa
+            </p>
+          </Reveal>
 
           <Stagger
             as="div"
             stagger={0.12}
             delay={0.1}
             amount={0.15}
-            className="mt-12 max-w-[56ch] space-y-7 sm:mt-16"
+            className="mt-10 max-w-[56ch] space-y-7 sm:mt-12"
           >
-            {about.paragraphs.map((paragraph, index) => (
-              <StaggerItem
-                key={paragraph.slice(0, 24)}
-                as="p"
-                variant={index === 0 ? 'blur' : 'up'}
-                className={cn(
-                  index === 0
-                    ? 'text-lead text-fg first-letter:float-left first-letter:mt-[0.12em] first-letter:mr-3 first-letter:text-[3.6rem] first-letter:leading-[0.72] first-letter:text-accent sm:first-letter:text-[4.75rem]'
-                    : 'text-body text-fg-muted',
-                )}
-              >
-                {paragraph}
-              </StaggerItem>
-            ))}
+            {about.paragraphs.map((paragraph, index) => {
+              if (index === 2 && paragraph.includes(':')) {
+                const [boldPart, ...rest] = paragraph.split(':')
+                return (
+                  <StaggerItem
+                    key={paragraph.slice(0, 24)}
+                    as="p"
+                    variant="up"
+                    className="text-body text-fg-muted"
+                  >
+                    <strong className="font-semibold text-fg">
+                      {boldPart}:
+                    </strong>{' '}
+                    {rest.join(':')}
+                  </StaggerItem>
+                )
+              }
+
+              return (
+                <StaggerItem
+                  key={paragraph.slice(0, 24)}
+                  as="p"
+                  variant={index === 0 ? 'blur' : 'up'}
+                  className={cn(
+                    index === 0
+                      ? 'text-lead text-fg first-letter:float-left first-letter:mt-[0.12em] first-letter:mr-3 first-letter:text-[3.6rem] first-letter:leading-[0.72] first-letter:text-accent sm:first-letter:text-[4.75rem]'
+                      : 'text-body text-fg-muted',
+                  )}
+                >
+                  {paragraph}
+                </StaggerItem>
+              )
+            })}
           </Stagger>
 
           <Reveal

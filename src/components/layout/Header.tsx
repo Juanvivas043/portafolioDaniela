@@ -104,35 +104,74 @@ export function Header() {
               {site.firstName}{' '}
               <span className="script-accent text-accent">{site.lastName}</span>
             </Link>
-
-            <span aria-hidden className="hairline hidden h-3.5 w-px border-l min-[1560px]:block" />
-            <span className="eyebrow hidden whitespace-nowrap text-fg-faint min-[1560px]:block">
-              {site.role}
-            </span>
           </div>
 
-          <div className="hidden items-center gap-10 lg:flex xl:gap-12">
+          <div className="hidden items-center gap-8 lg:flex xl:gap-10 2xl:gap-12">
             <nav aria-label="Navegación principal">
-              <ul className="flex items-center gap-8 xl:gap-10">
-                {navItems.map((item) => (
-                  <li key={item.id}>
-                    <NavLink
-                      href={item.href}
-                      label={item.label}
-                      active={active === item.id}
-                    />
-                  </li>
-                ))}
+              <ul className="flex items-center gap-6 xl:gap-8 2xl:gap-9">
+                {navItems.map((item) => {
+                  if (item.children && item.children.length > 0) {
+                    return (
+                      <li key={item.id} className="relative group/dropdown">
+                        <div className="flex items-center gap-1">
+                          <NavLink
+                            href={item.href}
+                            label={item.label}
+                            active={active === item.id}
+                            external={item.external}
+                          />
+                          <span
+                            aria-hidden
+                            className="text-[0.625rem] text-fg-faint -ml-0.5 transition-transform duration-300 ease-expo group-hover/dropdown:rotate-180 group-focus-within/dropdown:rotate-180"
+                          >
+                            ▾
+                          </span>
+                        </div>
+
+                        {/* Dropdown panel */}
+                        <div className="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 translate-y-1 transition-all duration-300 ease-expo group-hover/dropdown:pointer-events-auto group-hover/dropdown:opacity-100 group-hover/dropdown:translate-y-0 group-focus-within/dropdown:pointer-events-auto group-focus-within/dropdown:opacity-100 group-focus-within/dropdown:translate-y-0">
+                          <div className="min-w-64 overflow-hidden rounded-xl border hairline glass bg-surface-alt/95 shadow-2xl p-2 backdrop-blur-md">
+                            {item.children.map((sub) => (
+                              <Link
+                                key={sub.id}
+                                href={sub.href}
+                                className="group/item flex items-center justify-between gap-3 px-4 py-3 rounded-lg text-left transition-colors duration-200 hover:bg-wine/10"
+                              >
+                                <div>
+                                  <span className="block font-serif text-[1.125rem] font-medium leading-tight text-fg-muted group-hover/item:text-fg">
+                                    {sub.label}
+                                  </span>
+                                  <span className="block eyebrow text-[0.625rem] tracking-wider text-fg-faint mt-0.5">
+                                    Programa de Styling
+                                  </span>
+                                </div>
+                                <span
+                                  aria-hidden
+                                  className="script-accent text-accent text-xl leading-none transition-transform duration-300 group-hover/item:translate-x-1"
+                                >
+                                  →
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </li>
+                    )
+                  }
+
+                  return (
+                    <li key={item.id}>
+                      <NavLink
+                        href={item.href}
+                        label={item.label}
+                        active={active === item.id}
+                        external={item.external}
+                      />
+                    </li>
+                  )
+                })}
               </ul>
             </nav>
-
-            <span className="eyebrow hidden items-center gap-2.5 whitespace-nowrap text-fg-muted xl:inline-flex">
-              <span
-                aria-hidden
-                className="size-1.5 shrink-0 rounded-full bg-decor animate-pulse-soft"
-              />
-              {site.availability}
-            </span>
           </div>
 
           <button

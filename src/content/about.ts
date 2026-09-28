@@ -1,16 +1,13 @@
 /**
- * Bloque «Sobre mi»: biografia, datos duros, proceso y retratos.
- *
- * TODO(daniela): texto provisional escrito en primera persona. Criticos al
- * sustituir: `paragraphs` (es la voz del sitio, tiene que sonar a ella) y
- * `stats`, cuyos numeros deben ser reales o desaparecer — un dato inflado es lo
- * primero que un cliente verifica. `signature` se pinta en la tipografia script
- * y solo aguanta una linea corta; los retratos necesitan `alt` descriptivo.
+ * Bloque «Sobre mi»: biografia oficial de Daniela Jiménez (@dajidress).
+ * Datos actualizados de su presentación oficial de marca.
  */
 import { image } from '@/lib/images'
 import type { ProcessStep, ProjectImage, Stat } from '@/types'
 
 export const about: {
+  greeting: string
+  roles: string
   paragraphs: readonly string[]
   stats: readonly Stat[]
   process: readonly ProcessStep[]
@@ -19,46 +16,42 @@ export const about: {
   portraitAlt: ProjectImage
   signature: string
 } = {
+  greeting: '¡Hola! Me llamo Daniela, pero dime Daji',
+  roles: 'Fashion Stylist | Corporate Girl | Dirección Creativa',
   paragraphs: [
-    'Soy creadora de contenido dentro de una agencia de marketing. Eso quiere decir que no vendo mi cara: produzco lo que las marcas publican. Escribo el guion, lo dirijo en set, superviso el montaje y después leo los números para saber qué conservar del mes siguiente.',
-    'Llegué acá por el lado del texto. Empecé transcribiendo entrevistas en una pasantía y me quedé con la costumbre de escuchar cómo habla la gente antes de escribir por ella. Todavía hoy la primera parte de cualquier proyecto que tomo son dos o tres conversaciones con quien conoce el producto de verdad.',
-    'Trabajo con equipos chicos y calendarios que se puedan sostener. Prefiero una serie de ocho piezas que la audiencia reconoce a una campaña grande que nadie puede repetir en tres meses. Vivo en Caracas y ruedo donde haga falta.',
+    'Visto con intención y te enseño a transformar tu imagen en tu mejor carta de presentación. Tu ropa no es algo superficial: es la herramienta más potente para comunicar quién eres y destacar con un sello personal único.',
+    'Como Asesora de Imagen, Estilista y Personal Shopper certificada (Academia Barhoum), aplico la psicología de la moda en 360°: desde estilismo para comerciales, vallas publicitarias y desfiles de pasarela, hasta la estrategia de contenido para marcas y la asesoría de imagen personal.',
+    'Vestir con propósito fue el motor para escalar mi propia marca: construir una comunidad de +90k seguidores y +3M de impresiones no fue suerte, sino el resultado de una fórmula visual intencional.',
+    'Hoy combino el estilismo, la dirección creativa y la estrategia digital para que dejes el piloto automático, te vuelvas totalmente reconocible y construyas una presencia auténtica que abra puertas.',
   ],
   stats: [
-    { value: '6', suffix: '+', label: 'Años produciendo contenido de marca' },
-    { value: '40', suffix: '+', label: 'Marcas acompañadas entre agencia y freelance' },
-    { value: '500', suffix: '+', label: 'Piezas de video entregadas' },
-    { value: '30', suffix: '+', label: 'Jornadas de rodaje dirigidas' },
+    { value: '90', suffix: 'k+', label: 'Seguidores en comunidad digital' },
+    { value: '3', suffix: 'M+', label: 'Impresiones y alcance orgánico' },
+    { value: '360', suffix: '°', label: 'Estilismo en comerciales, pasarela y marcas' },
+    { value: '100', suffix: '%', label: 'Asesora certificada (Academia Barhoum)' },
   ],
   process: [
     {
-      title: 'Escuchar',
+      title: 'Diagnóstico',
       description:
-        'Entrevisto a quien conoce el producto por dentro y reviso lo que la marca ya publicó. La voz suele estar ahí, sin ordenar, antes de que yo escriba una línea.',
+        'Analizamos tu punto de partida, tu rutina diaria y el mensaje exacto que deseas proyectar para alinear tu estilo a tus metas reales.',
     },
     {
-      title: 'Decidir',
+      title: 'Color & Silueta',
       description:
-        'Cierro el ángulo, el formato y la frecuencia en un documento corto. Si algo no se puede sostener tres meses seguidos, no entra al plan.',
+        'Identificamos tu paleta cromática favorecedora y las proporciones arquitectónicas de prendas que potencian tu figura natural.',
     },
     {
-      title: 'Producir',
+      title: 'Curaduría',
       description:
-        'Llego al set con guion técnico y lista de planos. El día de rodaje se va en grabar, no en resolver lo que debió resolverse antes.',
+        'Hacemos detox de clóset eliminando piezas sin propósito y construyendo un armario cápsula eficiente donde todo combina entre sí.',
     },
     {
-      title: 'Revisar',
+      title: 'Fórmula Signature',
       description:
-        'Leo retención, guardados y compartidos al mes siguiente, y ajusto el plan. Retirar un formato que no funciona también es parte del trabajo.',
+        'Diseñamos tu fórmula visual única con combinaciones preparadas para que te vistas con confianza sin dudar ni perder tiempo.',
     },
   ],
-  /**
-   * Retrato del hero. Es la unica fotografia REAL que hay ahora mismo, de ahi
-   * que tenga entrada propia: `portrait` y `portraitAlt` siguen siendo
-   * marcadores de posicion y forman pareja entre si en «Sobre mi».
-   *
-   * El original sin recortar esta en `assets/raw/portrait-hero.webp`.
-   */
   heroPortrait: image(
     '/images/portrait-hero.webp',
     'Daniela Jiménez de cuerpo entero en estudio, mirando a cámara',
@@ -77,5 +70,5 @@ export const about: {
     800,
     1000,
   ),
-  signature: 'Primero escuchar, después escribir',
+  signature: 'Visto con intención y propósito',
 }

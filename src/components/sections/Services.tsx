@@ -41,7 +41,7 @@ export function Services() {
           className="lg:col-span-7"
           index="02"
           eyebrow="Servicios"
-          title="Cinco formas de trabajar contigo"
+          title="Tu fórmula visual con intención"
           scriptWords={[4]}
           titleId={TITLE_ID}
         />
@@ -54,8 +54,8 @@ export function Services() {
         >
           <span aria-hidden className="block h-px w-16 bg-wine/40" />
           <p className="mt-6 text-body text-wine/85">
-            Cada encargo llega mezclado, pero siempre aterriza en alguna de estas
-            cinco. Abre la que te interese y verás qué entrego exactamente.
+            Comenzamos con nuestro programa insignia. Diseñado para transformar tu imagen
+            en tu mejor carta de presentación y construir una presencia auténtica que abra puertas.
           </p>
         </Reveal>
       </div>
@@ -77,7 +77,7 @@ export function Services() {
             <ServiceRow
               service={service}
               index={index}
-              isOpen={openSlug === service.slug}
+              isOpen={openSlug === service.slug || services.length === 1}
               onToggle={() =>
                 setOpenSlug((current) =>
                   current === service.slug ? null : service.slug,
@@ -95,16 +95,16 @@ export function Services() {
         className="mt-16 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between"
       >
         <p className="max-w-[36ch] text-lead text-wine">
-          ¿Lo tuyo cruza varias de estas? Es lo más habitual: cuéntamelo y armamos
-          el alcance a medida.
+          ¿Lista para dejar el piloto automático y construir tu presencia auténtica? Hablemos de tus objetivos de imagen.
         </p>
         <ButtonLink
-          href="#contacto"
-          variant="outline"
+          href="/servicios/your-signature-formula"
+          variant="primary"
           size="md"
-          className="self-start text-wine hover:border-rule sm:self-auto"
+          className="self-start sm:self-auto"
         >
-          Hablemos del proyecto
+          Ver programa completo
+          <ArrowUpRight aria-hidden className="size-4 ml-1" />
         </ButtonLink>
       </Reveal>
     </Section>

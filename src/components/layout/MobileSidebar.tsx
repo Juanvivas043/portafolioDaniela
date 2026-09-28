@@ -2,6 +2,8 @@
 
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef } from 'react'
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 
 import { NavLink } from '@/components/layout/NavLink'
 import { navItems } from '@/content/navigation'
@@ -148,10 +150,6 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
           </button>
 
           <div className="relative z-10 flex flex-1 flex-col overflow-y-auto px-7 pt-28 pb-10 sm:px-9">
-            <div className="pb-4">
-              <span className="eyebrow text-fg-faint">{site.role}</span>
-            </div>
-
             <motion.nav
               aria-label="Navegación principal"
               initial="hidden"
@@ -186,7 +184,27 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
                       label={item.label}
                       index={i - 1}
                       onClick={onClose}
+                      external={item.external}
                     />
+
+                    {item.children && item.children.length > 0 && (
+                      <div className="pl-6 pb-2 pt-0.5 space-y-1.5 border-l border-rule ml-3 my-1">
+                        {item.children.map((sub) => (
+                          <Link
+                            key={sub.id}
+                            href={sub.href}
+                            onClick={onClose}
+                            className="group flex items-center justify-between py-2 text-lead text-fg-muted hover:text-fg transition-colors duration-300"
+                          >
+                            <span className="flex items-center gap-2">
+                              <span className="script-accent text-accent text-xl">✦</span>
+                              <span className="font-serif font-medium">{sub.label}</span>
+                            </span>
+                            <ArrowUpRight className="size-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </motion.li>
                 ))}
               </ul>

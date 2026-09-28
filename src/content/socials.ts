@@ -17,8 +17,8 @@ import { Briefcase, Camera, MessageCircle, Music2 } from 'lucide-react'
 import type { SocialLink } from '@/types'
 
 export const socials: readonly SocialLink[] = [
-  { label: 'Instagram', handle: '@daniela.crea', icon: Camera },
-  { label: 'TikTok', handle: '@daniela.crea', icon: Music2 },
+  { label: 'Instagram', handle: '@dajidress', icon: Camera },
+  { label: 'TikTok', handle: '@dajidress', icon: Music2 },
   { label: 'Facebook', handle: 'Daniela Jiménez', icon: MessageCircle },
   { label: 'LinkedIn', handle: 'in/danielajimenez', icon: Briefcase },
 ] as const

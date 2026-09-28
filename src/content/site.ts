@@ -71,13 +71,13 @@ export const site = {
   /** Nombre partido para poder componer el titular del hero. */
   firstName: 'Daniela',
   lastName: 'Jiménez',
-  role: 'Creadora de contenido',
+  role: 'Fashion Stylist | Dirección Creativa',
   /** Bajada corta. Aparece en el hero y en la metadata. */
   tagline:
-    'Creadora de contenido para marcas. Convierto estrategia de marketing en piezas que la gente quiere ver.',
+    'Visto con intención y te enseño a transformar tu imagen en tu mejor carta de presentación. Tu ropa es la herramienta más potente para comunicar quién eres y destacar.',
   /** Frase larga para `description` de SEO. */
   description:
-    'Portafolio de Daniela Jiménez, creadora de contenido en el área de marketing: estrategia editorial, producción audiovisual, social media y copywriting para marcas.',
+    'Portafolio de Daniela Jiménez (Daji / @dajidress). Fashion Stylist, Asesora de Imagen certificada (Academia Barhoum) y Directora Creativa. Metodología y programas de styling con intención.',
   email: 'hola@danielajimenez.com',
   phone: '+58 412 000 0000',
   phoneHref: '+584120000000',
@@ -91,10 +91,12 @@ export const site = {
 
 /** Palabras que rotan en la banda marquee bajo el hero. */
 export const marqueeWords = [
-  'Estrategia de contenido',
-  'Dirección creativa',
-  'Social media',
-  'Guion y copy',
-  'Producción audiovisual',
-  'Storytelling de marca',
+  'Fashion Styling',
+  'Asesoría de Imagen',
+  'Dirección Creativa',
+  'Psicología de la Moda',
+  'Armario Cápsula',
+  'Personal Shopper',
+  'Estrategia Visual',
+  'Estilismo Editorial',
 ] as const
