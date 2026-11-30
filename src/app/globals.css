@@ -395,3 +395,75 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Collage de comparativas: formato natural, sin ampliar ni superponer rostros. */
+.advisory-collage {
+  max-width: 1060px;
+  margin-inline: auto;
+  columns: 1;
+  column-gap: 2rem;
+}
+.advisory-collage-piece {
+  break-inside: avoid;
+  margin: 0 auto 2.5rem;
+}
+@media (min-width: 640px) {
+  .advisory-collage { columns: 2; }
+}
+@media (min-width: 1024px) {
+  .advisory-collage { columns: 3; padding: 1rem; }
+  .advisory-collage-piece:nth-child(3n + 1) { transform: rotate(-1deg); }
+  .advisory-collage-piece:nth-child(3n + 2) { transform: rotate(1deg); }
+  .advisory-collage-piece:nth-child(3n) { transform: rotate(-0.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .advisory-collage-piece { transform: none !important; }
+}
+
+/* En fullscreen la altura se reparte entre el video y los controles, sin
+   heredar el aspect-ratio vertical de la tarjeta. */
+.video-player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+.video-player:fullscreen .video-stage {
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: auto !important;
+}
+.video-player:fullscreen .video-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.video-player:fullscreen .video-controls {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Mosaico inspirado en las fichas y composicion de la referencia de Canva. */
+.runway-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.runway-tile { overflow: hidden; }
+.runway-desfile-44 { grid-column: 1 / -1; }
+@media (min-width: 640px) {
+  .runway-mosaic { grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); aspect-ratio: 1 / 1.05; gap: 6px; align-items: stretch; }
+  .runway-desfile-42 { grid-area: 1 / 1 / 3 / 2; }
+  .runway-desfile-43 { grid-area: 3 / 1 / 5 / 2; }
+  .runway-desfile-44 { grid-area: 1 / 2 / 5 / 5; }
+  .runway-desfile-47 { grid-area: 1 / 5 / 2 / 7; }
+  .runway-desfile-46 { grid-area: 2 / 5 / 4 / 7; }
+  .runway-desfile-48 { grid-area: 1 / 7 / 3 / 9; }
+  .runway-desfile-49 { grid-area: 3 / 7 / 5 / 9; }
+  .runway-desfile-50 { grid-area: 4 / 5 / 6 / 7; }
+  .runway-desfile-51 { grid-area: 5 / 7 / 7 / 9; }
+  .runway-desfile-52 { grid-area: 6 / 5 / 9 / 7; }
+  .runway-desfile-53 { grid-area: 7 / 7 / 9 / 9; }
+  .runway-desfile-54 { grid-area: 5 / 3 / 9 / 5; }
+  .runway-desfile-55 { grid-area: 5 / 1 / 9 / 3; }
+}

@@ -1,3 +1,4 @@
+import { RouteScroll } from '@/components/layout/RouteScroll'
 import type { Metadata, Viewport } from 'next'
 
 import { fontVariables } from '@/lib/fonts'
@@ -63,8 +64,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={fontVariables}>
+    <html data-scroll-behavior="smooth" lang="es" className={fontVariables}>
       <body className="bg-surface text-fg min-h-dvh antialiased">
+        <RouteScroll />
         {children}
         {/* Grano global. Va en una capa fija del tamano del viewport en lugar
             de sobre `<body>`: compositar un overlay de varios miles de pixeles

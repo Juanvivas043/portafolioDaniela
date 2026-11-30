@@ -78,9 +78,9 @@ export const site = {
   /** Frase larga para `description` de SEO. */
   description:
     'Portafolio de Daniela Jiménez (Daji / @dajidress). Fashion Stylist, Asesora de Imagen certificada (Academia Barhoum) y Directora Creativa. Metodología y programas de styling con intención.',
-  email: 'hola@danielajimenez.com',
-  phone: '+58 412 000 0000',
-  phoneHref: '+584120000000',
+  email: 'dress.daji@gmail.com',
+  phone: '+58 412-3282419',
+  phoneHref: '+584123282419',
   location: 'Caracas, Venezuela',
   /** Disponibilidad mostrada en el hero y en contacto. */
   availability: 'Disponible para proyectos',

@@ -85,7 +85,8 @@ export function SplitText({
     <MotionTag
       className={className}
       initial="hidden"
-      whileInView="visible"
+      animate={amount === 0 ? "visible" : undefined}
+      whileInView={amount === 0 ? undefined : "visible"}
       viewport={{ once, amount, margin: REVEAL_MARGIN }}
       variants={{
         hidden: {},

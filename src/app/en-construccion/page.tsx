@@ -53,8 +53,6 @@ export default function EnConstruccion() {
               <Reveal as="p" variant="up" delay={0.35} className="mt-8 max-w-[52ch] text-lead text-fg-muted">
                 Cada disciplina y cada servicio tendrán aquí su propia página,
                 con los trabajos completos y el detalle de lo que incluye.
-                Mientras tanto, el portafolio de la home ya recoge todo lo
-                publicado.
               </Reveal>
 
               <Reveal
@@ -63,8 +61,8 @@ export default function EnConstruccion() {
                 delay={0.5}
                 className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4"
               >
-                <ButtonLink href="/#portfolio" variant="primary" size="lg">
-                  Volver al portafolio
+                <ButtonLink href="/" variant="primary" size="lg">
+                  Volver al inicio
                   <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden />
                 </ButtonLink>
                 <ButtonLink href="/contacto" variant="ghost">

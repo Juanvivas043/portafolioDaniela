@@ -105,6 +105,7 @@ toca ni una línea de maquetación. Busca `TODO(daniela)` para encontrarlos todo
 | `src/content/about.ts` | Biografía, cifras, proceso de trabajo, firma. |
 | `src/content/services.ts` | Los 5 servicios con sus entregables. |
 | `src/content/projects.ts` | Los 6 proyectos del portafolio. |
+| `src/content/testimonials.ts` | Los testimonios de `/works` (hoy, texto de relleno). |
 | `src/content/experience.ts` | La trayectoria profesional. |
 | `src/content/socials.ts` | Redes sociales y enlaces. |
 | `src/content/categories.ts` | Las 5 disciplinas del portafolio y a dónde enlazan. |
@@ -114,14 +115,14 @@ toca ni una línea de maquetación. Busca `TODO(daniela)` para encontrarlos todo
 
 | Ruta | Qué es |
 | --- | --- |
-| `/` | La home larga con las seis secciones. |
+| `/` | La home larga: inicio, sobre mí, servicios, trayectoria y contacto. |
+| `/works` | Catálogo de las cinco categorías de trabajos. |
+| `/works/[slug]` | Galerías de trabajos; Asesorías de Imagen incluye los testimonios. |
+| `/servicios/your-signature-formula` | Programa insignia de styling. |
+| `/servicios` | Redirige al programa insignia. |
 | `/contacto` | Página de contacto. Reutiliza la misma sección `<Contact />` de la home. |
-| `/en-construccion` | Marcador temporal. Ahí apuntan hoy las disciplinas y los servicios. |
+| `/en-construccion` | Marcador temporal. |
 | `/proyectos/[slug]` | Ficha de cada proyecto. Hoy no hay enlaces hacia ellas: las listará cada página de disciplina cuando exista. |
-
-**Lo siguiente** es dar página propia a cada disciplina y a cada servicio.
-Cuando toque, basta con cambiar el campo `href` en `src/content/categories.ts`
-y en `src/content/services.ts`: ningún componente construye rutas por su cuenta.
 
 # Color
 

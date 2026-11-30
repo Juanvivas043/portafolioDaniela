@@ -1,8 +1,8 @@
 import type { LucideIcon } from 'lucide-react'
 
-/** Entrada de navegacion. Anchor de la home o URL externa. */
+/** Entrada de navegacion. Anchor de la home, pagina propia o URL externa. */
 export type NavItem = {
-  /** Anchor completo (p. ej. `#sobre-mi`) o URL absoluta externa. */
+  /** Anchor (p. ej. `#sobre-mi`), ruta interna (`/works`) o URL absoluta externa. */
   href: string
   /** Id unico de la seccion o del elemento. */
   id: string
@@ -13,22 +13,27 @@ export type NavItem = {
   children?: readonly NavItem[]
 }
 
-/** Servicio ofrecido. */
+/** Multimedia compartida por servicios y testimonios. */
+export type MediaItem = {
+  id: string
+  width: number
+  height: number
+  caption?: string
+  wide?: boolean
+} & (
+  | { type: 'image'; src: string; alt: string; preserveOriginal?: boolean }
+  | { type: 'video'; src: string; title: string; poster?: string; captions?: string }
+)
+
 export type Service = {
   slug: string
   title: string
-  /** Resumen de una linea para la vista colapsada. */
   summary: string
-  /** Detalle que se despliega al abrir el item. */
   description: string
-  /** Entregables concretos. */
-  deliverables: string[]
-  /**
-   * Destino del enlace del servicio. Hoy apunta a la pagina de «en
-   * construcción»; cada servicio tendra la suya propia mas adelante.
-   */
   href: string
-  icon: LucideIcon
+  featured?: boolean
+  cover?: ProjectImage
+  gallery: readonly MediaItem[]
 }
 
 /** Imagen del proyecto, ya optimizada y con placeholder de desenfoque. */
@@ -73,6 +78,16 @@ export type ProjectCategory =
   | 'Campana'
   | 'Branding'
 
+export type Testimonial = {
+  serviceSlug?: string
+  id: string
+  name?: string
+  context?: string
+} & (
+  | { type: 'text'; quote: string }
+  | { type: 'media'; media: MediaItem }
+)
+
 /** Puesto dentro de la trayectoria profesional. */
 export type ExperienceItem = {
   company: string
@@ -90,6 +105,7 @@ export type ExperienceItem = {
 
 /** Red social o canal de contacto publico. */
 export type SocialLink = {
+  href?: string;
   label: string
   /** Handle mostrado en pantalla, p. ej. `@daniela.crea`. */
   handle: string

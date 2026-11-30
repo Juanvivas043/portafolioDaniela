@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { imageUrl } from '@/lib/images'
 import { cn } from '@/lib/utils'
 
 
@@ -117,7 +118,7 @@ export function SignatureFormulaAbout() {
         className="pointer-events-none absolute top-6 sm:top-10 right-2 sm:right-6 z-0 w-64 sm:w-80 md:w-96 lg:w-[420px] drop-shadow-xl"
       >
         <Image
-          src="/images/signature-formula/torn-paper-ribbon.webp"
+          src={imageUrl('/images/signature-formula/torn-paper-ribbon.webp')}
           alt=""
           width={990}
           height={864}

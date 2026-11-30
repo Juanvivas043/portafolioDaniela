@@ -1,3 +1,4 @@
+import { featuredServices, workCategories } from '@/content/services'
 import type { NavItem } from '@/types'
 
 /**
@@ -14,15 +15,9 @@ export const navItems: readonly NavItem[] = [
     id: 'servicios',
     href: '#servicios',
     label: 'Servicios',
-    children: [
-      {
-        id: 'your-signature-formula',
-        href: '/servicios/your-signature-formula',
-        label: 'Your Signature Formula',
-      },
-    ],
+    children: featuredServices.map(({ slug, href, title }) => ({ id: slug, href, label: title })),
   },
-  { id: 'portfolio', href: '#portfolio', label: 'Portfolio' },
+  { id: 'works', href: '/works', label: 'Works', children: workCategories.map(({ slug, href, title }) => ({ id: slug, href, label: title })) },
   { id: 'trayectoria', href: '#trayectoria', label: 'Trayectoria' },
   {
     id: 'media-kit',

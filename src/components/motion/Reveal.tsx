@@ -133,7 +133,8 @@ export function Reveal({
       className={className}
       variants={VARIANTS[variant]}
       initial="hidden"
-      whileInView="visible"
+      animate={amount === 0 ? "visible" : undefined}
+      whileInView={amount === 0 ? undefined : "visible"}
       viewport={{ once, amount, margin: REVEAL_MARGIN }}
       transition={{ duration, delay, ease: EASE }}
       {...rest}

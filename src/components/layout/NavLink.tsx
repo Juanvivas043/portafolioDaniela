@@ -43,13 +43,18 @@ export function NavLink({
   href,
   label,
   index,
-  active = false,
+  active: activeSection = false,
   onClick,
   className,
   variant = 'header',
   external = false,
 }: NavLinkProps) {
   const pathname = usePathname()
+  // Las anclas solo pueden estar activas en la home, que es donde viven sus
+  // secciones. Las paginas propias (`/works`) lo estan cuando la ruta coincide.
+  const active = href.startsWith('#')
+    ? (activeSection && pathname === '/') || (href === '#servicios' && pathname.startsWith('/servicios/'))
+    : href === pathname || (href === '/works' && pathname.startsWith('/works/'))
   const effectiveHref =
     pathname !== '/' && href.startsWith('#') ? `/${href}` : href
   const numeral = index === undefined ? null : toIndexLabel(index)

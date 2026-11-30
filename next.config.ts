@@ -55,6 +55,11 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      { source: '/servicios/asesorias-de-imagen', destination: '/works/asesorias-de-imagen', permanent: true },
+      { source: '/servicios/creacion-de-contenido', destination: '/works/creacion-de-contenido', permanent: true },
+      { source: '/servicios/styling-videoclips', destination: '/works/styling-videoclips', permanent: true },
+      { source: '/servicios/styling-para-marcas', destination: '/works/styling-para-marcas', permanent: true },
+      { source: '/servicios/styling-desfiles-de-moda', destination: '/works/styling-desfiles-de-moda', permanent: true },
       {
         source: '/media-kit',
         destination: 'https://dajidress.my.canva.site/media-kit-dajidress',

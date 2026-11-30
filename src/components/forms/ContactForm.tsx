@@ -5,10 +5,10 @@ import { useId, useRef, useState } from 'react'
 
 import { Stagger, StaggerItem } from '@/components/motion/Reveal'
 import { Button } from '@/components/ui/Button'
+import { CustomSelect } from '@/components/ui/CustomSelect'
 import {
   Field,
   Input,
-  Select,
   Textarea,
   describedBy,
 } from '@/components/ui/Field'
@@ -304,32 +304,13 @@ export function ContactForm({
             error={errors.asunto}
             required
           >
-            <Select
-              id={fieldId('asunto')}
-              name="asunto"
-              value={values.asunto}
-              aria-invalid={errors.asunto !== undefined || undefined}
-              aria-describedby={describedBy(fieldId('asunto'), {
-                error: errors.asunto,
-              })}
-              onChange={(event) => update('asunto', event.target.value)}
+            <CustomSelect
+              id={fieldId('asunto')} name="asunto" value={values.asunto}
+              options={SUBJECT_OPTIONS} invalid={errors.asunto !== undefined}
+              describedBy={describedBy(fieldId('asunto'), { error: errors.asunto })}
+              onChange={value => update('asunto', value)}
               onBlur={() => validateField('asunto', values)}
-            >
-              {/* El desplegable nativo hereda los colores del sistema: las
-                  opciones necesitan su propio fondo para no salir en blanco. */}
-              <option value="" disabled className="bg-surface-alt text-fg">
-                Elige un motivo
-              </option>
-              {SUBJECT_OPTIONS.map((option) => (
-                <option
-                  key={option.value}
-                  value={option.value}
-                  className="bg-surface-alt text-fg"
-                >
-                  {option.label}
-                </option>
-              ))}
-            </Select>
+            />
           </Field>
         </StaggerItem>
 

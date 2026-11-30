@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 
-import { Parallax, ParallaxFrame, ParallaxGlow } from '@/components/motion/Parallax'
+import { Parallax } from '@/components/motion/Parallax'
 import { Reveal } from '@/components/motion/Reveal'
 import { SplitText } from '@/components/motion/SplitText'
 import { ButtonLink } from '@/components/ui/Button'
@@ -19,32 +19,22 @@ const currentYear = new Date().getFullYear()
 function Backdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      <ParallaxFrame speed={0.14} className="absolute inset-0">
-        <Image
-          src={imageUrl('/images/textura-hero.webp')}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-[0.04] mix-blend-multiply"
-        />
-      </ParallaxFrame>
-
-      {/* Dos halos a profundidades distintas: el lejano se queda muy atras y
-          el cercano casi acompana al scroll. Esa diferencia es lo que da
-          sensacion de espacio sobre un fondo negro plano. */}
-      <ParallaxGlow
-        speed={0.36}
-        size={44}
-        opacity={0.045}
-        color="var(--color-fg-faint)"
-        className="left-[-18%] top-[-10%]"
+      <Image
+        src={imageUrl('/images/textura-hero.webp')}
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover opacity-[0.04]"
       />
-      <ParallaxGlow
-        speed={0.16}
-        size={26}
-        opacity={0.035}
-        color="var(--color-wine)"
-        className="right-[-8%] top-[38%]"
+
+      {/* Gradientes estaticos: conservan la profundidad sin rasterizar halos
+          enormes con blur y movimiento continuo durante el scroll. */}
+      <span
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse at 4% 12%, color-mix(in oklab, var(--color-fg-faint) 4.5%, transparent), transparent 65%), radial-gradient(ellipse at 95% 65%, color-mix(in oklab, var(--color-wine) 3.5%, transparent), transparent 55%)',
+        }}
       />
 
       <span className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-surface" />
@@ -113,7 +103,7 @@ export function Hero() {
           </div>
 
           <div className="relative z-20 flex flex-col gap-8 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:pl-[12%]">
-            <Reveal variant="blur" delay={0.7} duration={1} amount={0}>
+            <Reveal variant="fade" delay={0.7} duration={1} amount={0}>
               <p className="max-w-[44ch] text-lead text-fg-faint">{site.tagline}</p>
             </Reveal>
 
@@ -128,7 +118,7 @@ export function Hero() {
                 Hablemos de tu marca
                 <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden />
               </ButtonLink>
-              <ButtonLink href="#portfolio" variant="ghost">
+              <ButtonLink href="/works" variant="ghost">
                 Ver trabajos
               </ButtonLink>
             </Reveal>
@@ -137,7 +127,7 @@ export function Hero() {
           {/* En movil el retrato pasa a ser textura de fondo: mantiene la
               composicion sin competir con el titular ni empujar el pliegue. */}
           <div className="absolute right-0 top-0 z-0 w-[64%] max-w-[18rem] opacity-25 sm:max-w-[22rem] lg:static lg:z-10 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:ml-[-12%] lg:w-auto lg:max-w-none lg:self-center lg:opacity-100">
-            <div className="relative">
+            <Reveal variant="fade" delay={0.2} duration={0.9} amount={0} className="relative">
               <span
                 aria-hidden
                 className="pointer-events-none absolute -bottom-5 -left-5 hidden size-full border hairline lg:block"
@@ -148,11 +138,7 @@ export function Hero() {
                 sizes={SIZES.portrait}
                 priority
                 quality={90}
-                // Parallax contenido: `ParallaxFrame` agranda la imagen un
-                // (1 + 2*speed) para poder desplazarla sin descubrir el fondo,
-                // asi que cada punto de velocidad se come encuadre. En el
-                // retrato del hero prima que ella se vea entera.
-                parallax={0.07}
+
               >
                 {/* Lavado por la izquierda: es el borde por el que el apellido
                     se solapa con la foto en escritorio. */}
@@ -161,7 +147,7 @@ export function Hero() {
                   className="absolute inset-0 bg-gradient-to-r from-surface from-0% via-surface/25 via-12% to-transparent to-30%"
                 />
               </MediaFrame>
-            </div>
+            </Reveal>
           </div>
         </div>
 

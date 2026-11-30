@@ -64,8 +64,8 @@ export default function NotFound() {
             <ButtonLink href="/" variant="primary" size="lg">
               Volver al inicio
             </ButtonLink>
-            <ButtonLink href="/#portfolio" variant="outline" size="lg">
-              Ver el portfolio
+            <ButtonLink href="/works" variant="outline" size="lg">
+              Ver Works
             </ButtonLink>
           </Reveal>
         </div>

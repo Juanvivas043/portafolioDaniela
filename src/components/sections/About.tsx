@@ -12,7 +12,6 @@ const TITLE_ID = 'sobre-mi-titulo'
 
 /** Anchos reales de cada retrato por breakpoint, para no bajar el archivo grande. */
 const SIZES_PORTRAIT = '(max-width: 640px) 80vw, (max-width: 1024px) 66vw, 28vw'
-const SIZES_PORTRAIT_ALT = '(max-width: 640px) 46vw, (max-width: 1024px) 36vw, 18vw'
 
 export function About() {
   // La palabra de fondo sale del proceso para que decoracion y contenido no
@@ -121,7 +120,7 @@ export function About() {
         </div>
 
         {/* Columna de imagen: mas estrecha que la de texto y arrancando mas abajo. */}
-        <div className="relative self-start pb-[14%] lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:pt-32 lg:pb-0">
+        <div className="relative self-start lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:pt-32 lg:pb-0">
           <span
             aria-hidden
             className="eyebrow absolute -left-7 top-36 hidden text-fg-faint [writing-mode:vertical-rl] xl:block"
@@ -133,31 +132,15 @@ export function About() {
             variant="scale"
             duration={1.3}
             amount={0.2}
-            className="relative w-[80%] sm:w-[66%] lg:w-full"
+            className="relative mx-auto w-full max-w-md"
           >
             <MediaFrame
               image={about.portrait}
               aspect={ASPECT.tall}
               sizes={SIZES_PORTRAIT}
-              parallax={0.12}
             />
           </Reveal>
 
-          {/* El segundo retrato se sale de su columna hacia el aire central. */}
-          <Reveal
-            variant="blur"
-            delay={0.2}
-            duration={1.1}
-            amount={0.2}
-            className="absolute right-0 bottom-0 w-[46%] sm:w-[36%] lg:-right-[22%] lg:-bottom-[10%] lg:w-[58%]"
-          >
-            <MediaFrame
-              image={about.portraitAlt}
-              aspect={ASPECT.portrait}
-              sizes={SIZES_PORTRAIT_ALT}
-              parallax={0.3}
-            />
-          </Reveal>
         </div>
       </div>
 

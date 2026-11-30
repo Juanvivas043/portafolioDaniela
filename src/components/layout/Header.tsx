@@ -130,7 +130,7 @@ export function Header() {
 
                         {/* Dropdown panel */}
                         <div className="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 translate-y-1 transition-all duration-300 ease-expo group-hover/dropdown:pointer-events-auto group-hover/dropdown:opacity-100 group-hover/dropdown:translate-y-0 group-focus-within/dropdown:pointer-events-auto group-focus-within/dropdown:opacity-100 group-focus-within/dropdown:translate-y-0">
-                          <div className="min-w-64 overflow-hidden rounded-xl border hairline glass bg-surface-alt/95 shadow-2xl p-2 backdrop-blur-md">
+                          <div className="w-max min-w-72 overflow-hidden rounded-xl border hairline glass bg-surface-alt/95 shadow-2xl p-2 backdrop-blur-md">
                             {item.children.map((sub) => (
                               <Link
                                 key={sub.id}
@@ -138,11 +138,11 @@ export function Header() {
                                 className="group/item flex items-center justify-between gap-3 px-4 py-3 rounded-lg text-left transition-colors duration-200 hover:bg-wine/10"
                               >
                                 <div>
-                                  <span className="block font-serif text-[1.125rem] font-medium leading-tight text-fg-muted group-hover/item:text-fg">
+                                  <span className="block whitespace-nowrap font-serif text-[1.125rem] font-medium leading-tight text-fg-muted group-hover/item:text-fg">
                                     {sub.label}
                                   </span>
                                   <span className="block eyebrow text-[0.625rem] tracking-wider text-fg-faint mt-0.5">
-                                    Programa de Styling
+                                    {sub.id === 'your-signature-formula' ? 'Programa insignia' : 'Trabajos'}
                                   </span>
                                 </div>
                                 <span
@@ -160,7 +160,10 @@ export function Header() {
                   }
 
                   return (
-                    <li key={item.id}>
+                    // `flex` como en el item con desplegable: sin el, el enlace
+                    // cuelga de la linea base de una caja de linea mas alta y
+                    // queda unos pixeles por debajo de «Servicios».
+                    <li key={item.id} className="flex items-center">
                       <NavLink
                         href={item.href}
                         label={item.label}

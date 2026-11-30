@@ -59,10 +59,10 @@ export const about: {
     750,
   ),
   portrait: image(
-    '/images/portrait-principal.webp',
-    'Daniela Jiménez de pie junto a una ventana, mirando a cámara',
-    900,
-    1200,
+    '/images/daniela-sobre-mi.webp',
+    'Daniela Jiménez sentada en una silla de estudio, con blazer negro y gafas',
+    1600,
+    2132,
   ),
   portraitAlt: image(
     '/images/portrait-secundario.webp',

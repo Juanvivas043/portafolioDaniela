@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { imageUrl } from '@/lib/images'
 import { cn } from '@/lib/utils'
 
 /** Flecha bocetada con múltiples líneas de trazo manual y plumas estriadas */
@@ -142,7 +143,7 @@ export function SignatureFormulaTransformation() {
         className="pointer-events-none absolute top-4 sm:top-8 right-0 sm:right-4 z-0 w-64 sm:w-80 md:w-96 lg:w-[420px] drop-shadow-xl"
       >
         <Image
-          src="/images/signature-formula/torn-paper-ribbon.webp"
+          src={imageUrl('/images/signature-formula/torn-paper-ribbon.webp')}
           alt=""
           width={990}
           height={864}

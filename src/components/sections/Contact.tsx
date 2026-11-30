@@ -63,7 +63,7 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
         <div className="grid grid-cols-1 gap-x-16 gap-y-20 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionHeading
-              index="05"
+              index="04"
               eyebrow="Contacto"
               title="Cuéntame tu proyecto"
               scriptWords={[0]}
@@ -165,9 +165,7 @@ export function Contact({ className, id = 'contacto' }: ContactProps = {}) {
                         className="mt-0.5 size-4 shrink-0 text-accent"
                       />
                       <span className="min-w-0">
-                        <span className="eyebrow block text-fg-faint">
-                          {social.label}
-                        </span>
+                        {social.href ? <a href={social.href} target="_blank" rel="noopener noreferrer" className="eyebrow block text-fg-faint underline underline-offset-4">{social.label}</a> : <span className="eyebrow block text-fg-faint">{social.label}</span>}
                         <span className="mt-1.5 block truncate text-[0.9375rem] text-fg-muted">
                           {social.handle}
                         </span>

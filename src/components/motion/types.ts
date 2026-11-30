@@ -1,19 +1,8 @@
 import type { AriaRole, CSSProperties } from 'react'
 
-/**
- * Margen del observador que dispara las entradas.
- *
- * Extiende el borde SUPERIOR del area de observacion muy por encima del
- * viewport, de modo que cualquier elemento que ya haya quedado arriba cuente
- * como visto. El borde inferior no se toca: lo que esta por debajo sigue
- * esperando a que el usuario baje.
- *
- * Sin esto, al recargar a media pagina (el navegador restaura la posicion de
- * scroll) nada de lo que queda por encima llega a intersecar nunca, y como las
- * entradas son `once` se quedan en `opacity: 0` de forma permanente: al subir,
- * media pagina aparece en blanco.
- */
-export const REVEAL_MARGIN = '100000px 0px 0px 0px'
+/** Revela al entrar en pantalla; un margen gigante rompe la interseccion
+ * en viewports pequeños y puede mantener contenido visible en opacidad cero. */
+export const REVEAL_MARGIN = '0px 0px -24px 0px'
 
 /**
  * Atributos de DOM que los envoltorios de movimiento dejan pasar.

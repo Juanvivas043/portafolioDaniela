@@ -1,10 +1,11 @@
+import { services } from '@/content/services'
 import type { MetadataRoute } from 'next'
 
 import { projects } from '@/content/projects'
 import { site } from '@/content/site'
 
 /**
- * El sitio es una home larga, la pagina de contacto y seis fichas de proyecto:
+ * El sitio es una home larga, contacto, works y seis fichas de proyecto:
  * no hay nada dinamico que descubrir, asi que el mapa se genera en build.
  *
  * `/en-construccion` queda fuera a proposito: no tiene contenido propio y su
@@ -26,6 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.9,
     },
+    {
+      url: `${site.url}/works`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    ...services.map(service => ({ url: `${site.url}${service.href}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...projects.map((project) => ({
       url: `${site.url}/proyectos/${project.slug}`,
       lastModified,

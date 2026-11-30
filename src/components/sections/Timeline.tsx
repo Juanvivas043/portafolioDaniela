@@ -80,7 +80,7 @@ export function Timeline() {
 
       <div className="shell">
         <SectionHeading
-          index="04"
+          index="03"
           eyebrow="Dónde he trabajado"
           title="El camino hasta aquí"
           scriptWords={[3]}

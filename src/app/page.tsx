@@ -4,7 +4,6 @@ import { About } from '@/components/sections/About'
 import { Contact } from '@/components/sections/Contact'
 import { Hero } from '@/components/sections/Hero'
 import { MarqueeBand } from '@/components/sections/MarqueeBand'
-import { Portfolio } from '@/components/sections/Portfolio'
 import { Services } from '@/components/sections/Services'
 import { Timeline } from '@/components/sections/Timeline'
 import { services } from '@/content/services'
@@ -52,7 +51,6 @@ export default function Home() {
         <MarqueeBand />
         <About />
         <Services />
-        <Portfolio />
         <Timeline />
         <Contact />
       </main>

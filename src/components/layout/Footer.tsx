@@ -104,7 +104,7 @@ export function Footer() {
                     className="size-3.5 shrink-0 translate-y-0.5"
                     strokeWidth={1.5}
                   />
-                  <span className="eyebrow">{social.label}</span>
+                  {social.href ? <a href={social.href} target="_blank" rel="noopener noreferrer" className="eyebrow underline underline-offset-4">{social.label}</a> : <span className="eyebrow">{social.label}</span>}
                   <span className="ml-auto text-[0.8125rem] text-fg-faint">
                     {social.handle}
                   </span>
@@ -130,7 +130,7 @@ export function Footer() {
             de `sm` se apila: en un movil no caben tres bloques en una linea. */}
         <div className="shell flex flex-col items-center gap-3 py-6 sm:grid sm:grid-cols-3 sm:items-center sm:gap-x-8">
           <p className="eyebrow text-fg-faint sm:justify-self-start">
-            Desarrollado por JuanDev
+            Desarrollado por <a href="https://portafoliojuandev.vercel.app/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">JuanDev</a>
           </p>
 
           <p className="eyebrow text-fg-faint sm:justify-self-center">

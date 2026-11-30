@@ -7,6 +7,7 @@ import { MessageSquare, ArrowUpRight } from 'lucide-react'
 
 import { site } from '@/content/site'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { imageUrl } from '@/lib/images'
 import { cn } from '@/lib/utils'
 
 /** Monograma caligráfico de Daniela ("D" entrelazada con anillo) para la firma "BY:" */
@@ -253,7 +254,7 @@ export function SignatureFormulaHero() {
                   </div>
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-neutral-100">
                     <Image
-                      src="/images/signature-formula/model-pose.webp"
+                      src={imageUrl('/images/signature-formula/model-pose.webp')}
                       alt="Daniela Jiménez en pose de moda con gafas de sol"
                       fill
                       sizes="(max-width: 768px) 60vw, 420px"
@@ -276,7 +277,7 @@ export function SignatureFormulaHero() {
                 className="absolute left-[6%] top-[4%] z-30 w-56 sm:w-76 md:w-88 lg:w-[410px] drop-shadow-2xl"
               >
                 <Image
-                  src="/images/signature-formula/model-newspaper.webp"
+                  src={imageUrl('/images/signature-formula/model-newspaper.webp')}
                   alt="Daniela Jiménez leyendo el periódico Viva la Moda de Carolina Herrera"
                   width={744}
                   height={1099}
